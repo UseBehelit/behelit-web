@@ -28,8 +28,10 @@ export type ProductId =
   | "tether"
   | "awaittoken";
 
-export interface ProductRoute {
-  id: ProductId;
+export type SiteId = ProductId | "behelit";
+
+export interface SiteRoute<Id extends SiteId = SiteId> {
+  id: Id;
   /** Canonical production host. */
   host: string;
   /** Pages exist and the host should serve them. */
@@ -37,6 +39,16 @@ export interface ProductRoute {
   /** Locales this site publishes. The first is always `defaultLocale`. */
   locales: readonly Locale[];
 }
+
+export type ProductRoute = SiteRoute<ProductId>;
+
+/** The studio site: www.behelit.dev, and every host not listed below. */
+export const studioRoute: SiteRoute<"behelit"> = {
+  id: "behelit",
+  host: "www.behelit.dev",
+  ready: true,
+  locales: ["en", "tr"],
+};
 
 export const productRoutes: readonly ProductRoute[] = [
   { id: "evenstate", host: "evenstate.behelit.dev", ready: true, locales: ["en"] },
@@ -48,20 +60,30 @@ export const productRoutes: readonly ProductRoute[] = [
   { id: "awaittoken", host: "awaittoken.behelit.dev", ready: false, locales: ["en"] },
 ];
 
-export function productRoute(id: ProductId): ProductRoute {
-  const route = productRoutes.find((r) => r.id === id);
+export const siteRoutes: readonly SiteRoute[] = [studioRoute, ...productRoutes];
+
+export function siteRoute(id: SiteId): SiteRoute {
+  const route = siteRoutes.find((r) => r.id === id);
   if (!route) throw new Error(`Unknown product: ${id}`);
   return route;
 }
 
-/** Absolute URL on a product's canonical host, for a locale and path. */
-export function productUrl(id: ProductId, path = "/", locale: Locale = defaultLocale): string {
-  const prefix = locale === defaultLocale ? "" : `/${locale}`;
-  const tail = path === "/" ? (prefix ? "" : "/") : path;
-  return `https://${productRoute(id).host}${prefix}${tail}`;
+/** Site-relative path for a locale: ("/privacy", "tr") → "/tr/privacy". */
+export function localePath(path: string, locale: Locale): string {
+  if (locale === defaultLocale) return path;
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
-/** `generateStaticParams` for a product's `[lang]` root layout. */
-export function localeParams(id: ProductId) {
-  return productRoute(id).locales.map((lang) => ({ lang }));
+/** Absolute URL on a site's canonical host, for a locale and path. */
+export function siteUrl(id: SiteId, path = "/", locale: Locale = defaultLocale): string {
+  return `https://${siteRoute(id).host}${localePath(path, locale)}`;
+}
+
+/** `generateStaticParams` for a site's `[lang]` root layout. */
+export function localeParams(id: SiteId) {
+  return siteRoute(id).locales.map((lang) => ({ lang }));
+}
+
+export function isLocale(value: string): value is Locale {
+  return (locales as readonly string[]).includes(value);
 }
