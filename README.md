@@ -28,8 +28,9 @@ English and Turkish. Keep both locales' keys aligned; TypeScript enforces it.
 
 **Products — `content/products.ts`.** One entry per product, in display order:
 name, category and summary per locale, platform, status (`live`, `playable`,
-`unreleased`, `shelved`, `internal`), store link and brand colours. The studio
-index, featured cards and shelved section all read from it.
+`in-development`, `concept`, `private`), store link and brand colours. The studio
+index and featured cards read from it. Keep statuses neutral: the site never
+explains store rejections or why a product was paused.
 
 **Product sites — `content/sites/<id>.ts`.** Each product site's copy in
 English and Turkish, and which legal documents it publishes. The page itself

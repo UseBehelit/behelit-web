@@ -33,13 +33,6 @@ export const copy: LocalizedSiteCopy = {
         },
       ],
     },
-    standing: {
-      eyebrow: "Availability",
-      title: "Built for the studio's own study.",
-      body: [
-        "AwaitToken is the studio's private study tool, distributed through TestFlight. There are no plans for a public release.",
-      ],
-    },
     closing: "Await the token. Read the next line.",
   },
   tr: {
@@ -71,11 +64,6 @@ export const copy: LocalizedSiteCopy = {
           body: "İlerleme pasaj düzeyinde cihazda saklanır; bir ders birçok geceye yayılabilir.",
         },
       ],
-    },
-    standing: {
-      eyebrow: "Erişim",
-      title: "Stüdyonun kendi çalışması için yapıldı.",
-      body: ["AwaitToken, stüdyonun TestFlight üzerinden dağıtılan özel çalışma aracı. Herkese açık yayın planı yok."],
     },
     closing: "Token'ı bekle. Sonraki satırı oku.",
   },

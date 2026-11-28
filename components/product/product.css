@@ -262,7 +262,7 @@ main {
   background: var(--accent);
   border-color: var(--accent);
 }
-.ps-status[data-status="shelved"] .ps-status-dot {
+.ps-status[data-status="concept"] .ps-status-dot {
   border: 0;
   border-radius: 0;
   height: 1px;
@@ -271,13 +271,11 @@ main {
 
 /* Section rules sit on the content edge, not the frame's padding. */
 .ps-facts,
-.ps-standing,
 .ps-closing {
   position: relative;
 }
 .ps-facts::before,
 .ps-facts::after,
-.ps-standing::before,
 .ps-closing::before {
   content: "";
   position: absolute;
@@ -334,8 +332,7 @@ main {
   max-width: 760px;
   margin-bottom: clamp(48px, 7vh, 88px);
 }
-.ps-section-head h2,
-.ps-standing h2 {
+.ps-section-head h2 {
   font: var(--display-weight) clamp(36px, 4.4vw, 64px) / 1.04 var(--f-display);
   letter-spacing: var(--display-tracking);
   text-transform: var(--display-case);
@@ -423,31 +420,6 @@ main {
   width: 100%;
   height: auto;
   border-radius: var(--phone-radius);
-}
-
-/* ── Standing ────────────────────────────────────────────────────────── */
-
-.ps-standing {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 20px clamp(32px, 6vw, 96px);
-  padding-block: clamp(72px, 10vh, 120px);
-}
-.ps-standing .ps-eyebrow {
-  grid-column: 1 / -1;
-}
-.ps-standing-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  color: var(--muted);
-  font-size: 17px;
-  max-width: 60ch;
-}
-@media (max-width: 860px) {
-  .ps-standing {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ── Closing ─────────────────────────────────────────────────────────── */

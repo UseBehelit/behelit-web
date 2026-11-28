@@ -7,7 +7,7 @@ export const copy: LocalizedSiteCopy = {
     meta: {
       title: "Soulen — AI dream journal",
       description:
-        "A dream journal that keeps your dreams in your own words, with an AI reading only when you ask for one. Not yet released.",
+        "A dream journal that keeps your dreams in your own words, with an AI reading only when you ask for one.",
     },
     hero: {
       eyebrow: "AI dream journal",
@@ -33,21 +33,13 @@ export const copy: LocalizedSiteCopy = {
         },
       ],
     },
-    standing: {
-      eyebrow: "Where it stands",
-      title: "Not on the App Store yet.",
-      body: [
-        "Soulen was submitted to the App Store and was not approved: review placed it too close to other apps in its category.",
-        "Rather than resubmit the same thing, the studio is rebuilding it around the dream journal so that it clearly stands on its own. It will be released when that work is finished.",
-      ],
-    },
     closing: "Every night leaves something behind.",
   },
   tr: {
     meta: {
       title: "Soulen — Yapay zekâ destekli rüya günlüğü",
       description:
-        "Rüyalarını kendi kelimelerinle saklayan, yalnızca istediğinde yapay zekâ yorumu sunan bir rüya günlüğü. Henüz yayınlanmadı.",
+        "Rüyalarını kendi kelimelerinle saklayan, yalnızca istediğinde yapay zekâ yorumu sunan bir rüya günlüğü.",
     },
     hero: {
       eyebrow: "Yapay zekâ destekli rüya günlüğü",
@@ -71,14 +63,6 @@ export const copy: LocalizedSiteCopy = {
           title: "Zamanla oluşan izler",
           body: "Tekrar eden yerler, insanlar ve duygular izlerde toplanır; sonraki rüyalar geldikçe bir anlam yeniden düşünülebilir.",
         },
-      ],
-    },
-    standing: {
-      eyebrow: "Şu an nerede",
-      title: "Henüz App Store'da değil.",
-      body: [
-        "Soulen App Store'a gönderildi ve onaylanmadı: inceleme, onu kendi kategorisindeki diğer uygulamalara fazla yakın buldu.",
-        "Stüdyo aynı şeyi yeniden göndermek yerine, kendi başına net biçimde ayakta durması için onu rüya günlüğü etrafında yeniden inşa ediyor. Bu iş bittiğinde yayınlanacak.",
       ],
     },
     closing: "Her gece geride bir şey bırakır.",

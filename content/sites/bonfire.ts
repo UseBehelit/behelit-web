@@ -7,17 +7,17 @@ export const copy: LocalizedSiteCopy = {
     meta: {
       title: "Bonfire — Social network for players",
       description:
-        "Feeds, reviews and lists for people who play games. Built in full, then shelved before launch. A Behelit case study.",
+        "Feeds, reviews and lists for people who play games. A Behelit concept.",
     },
     hero: {
       eyebrow: "Social network for players",
       title: "Where players gather around the fire.",
-      lede: "Bonfire is a feed, review and list app for people who play games. The client and its backend were built; the studio stopped it before launch.",
+      lede: "Bonfire is a feed, review and list app for people who play games: follow the players whose taste you trust, and share what you play.",
     },
-    facts: ["iOS & Android", "Expo client", "Postgres backend", "Shelved before launch"],
+    facts: ["iOS & Android", "Expo client", "Postgres backend", "Profile themes"],
     features: {
-      eyebrow: "What was built",
-      title: "A full product, ready to seed.",
+      eyebrow: "Inside",
+      title: "A complete product, end to end.",
       items: [
         {
           title: "Three feeds",
@@ -33,31 +33,23 @@ export const copy: LocalizedSiteCopy = {
         },
       ],
     },
-    standing: {
-      eyebrow: "Why it stopped",
-      title: "Shelved on purpose.",
-      body: [
-        "A social network costs money from its first user and only earns once it is large. For a one-studio product, that meant paying for infrastructure long before any revenue could cover it.",
-        "Every service module reads and writes the database, and the app shows correct empty states; what is missing is an audience and the budget to grow one. The studio chose to stop there rather than launch something it could not sustain.",
-      ],
-    },
-    closing: "Some fires are banked, not put out.",
+    closing: "Every player needs a fire to gather around.",
   },
   tr: {
     meta: {
       title: "Bonfire — Oyuncular için sosyal ağ",
       description:
-        "Oyun oynayanlar için akış, inceleme ve listeler. Eksiksiz geliştirildi, yayından önce rafa kaldırıldı. Bir Behelit vaka çalışması.",
+        "Oyun oynayanlar için akış, inceleme ve listeler. Bir Behelit konsepti.",
     },
     hero: {
       eyebrow: "Oyuncular için sosyal ağ",
       title: "Oyuncuların ateşin başında buluştuğu yer.",
-      lede: "Bonfire oyun oynayanlar için bir akış, inceleme ve liste uygulaması. İstemci ve backend'i yazıldı; stüdyo onu yayından önce durdurdu.",
+      lede: "Bonfire oyun oynayanlar için bir akış, inceleme ve liste uygulaması: zevkine güvendiğin oyuncuları takip et, oynadıklarını paylaş.",
     },
-    facts: ["iOS ve Android", "Expo istemci", "Postgres backend", "Yayından önce durduruldu"],
+    facts: ["iOS ve Android", "Expo istemci", "Postgres backend", "Profil temaları"],
     features: {
-      eyebrow: "Neler yapıldı",
-      title: "Veriyle doldurulmaya hazır, eksiksiz bir ürün.",
+      eyebrow: "İçinde",
+      title: "Uçtan uca, eksiksiz bir ürün.",
       items: [
         {
           title: "Üç akış",
@@ -73,14 +65,6 @@ export const copy: LocalizedSiteCopy = {
         },
       ],
     },
-    standing: {
-      eyebrow: "Neden durdu",
-      title: "Bilinçli olarak rafa kaldırıldı.",
-      body: [
-        "Bir sosyal ağ ilk kullanıcısından itibaren para harcatır ve ancak büyüdüğünde kazandırır. Tek stüdyolu bir ürün için bu, herhangi bir gelir karşılayamadan çok önce altyapıya ödeme yapmak demekti.",
-        "Her servis modülü veritabanını okuyup yazıyor ve uygulama doğru boş durumları gösteriyor; eksik olan bir kitle ve onu büyütecek bütçe. Stüdyo, sürdüremeyeceği bir şeyi yayınlamak yerine orada durmayı seçti.",
-      ],
-    },
-    closing: "Bazı ateşler söndürülmez, küllenir.",
+    closing: "Her oyuncunun etrafında toplanacağı bir ateşe ihtiyacı var.",
   },
 };

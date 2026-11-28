@@ -208,32 +208,6 @@ function Index({ copy, lang }: { copy: StudioCopy; lang: Locale }) {
   );
 }
 
-function Shelved({ copy, lang }: { copy: StudioCopy; lang: Locale }) {
-  const shelved = products.filter((p) => p.status === "shelved");
-  return (
-    <section className="frame section" aria-labelledby="shelved-title">
-      <SectionHead eyebrow={copy.shelved.eyebrow} title={copy.shelved.title} id="shelved-title" lede={copy.shelved.lede} />
-      <ul className="shelved">
-        {shelved.map((p) => (
-          <li key={p.id} style={accent(p)}>
-            <a className="shelf" href={p.url}>
-              <span className="shelf-head">
-                <AppIcon product={p} size={56} />
-                <span>
-                  <span className="shelf-name">{p.name}</span>
-                  <span className="shelf-kind">{p.kind[lang]}</span>
-                </span>
-                <Arrow />
-              </span>
-              <span className="shelf-body">{p.summary[lang]}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 function Approach({ copy }: { copy: StudioCopy }) {
   return (
     <section className="frame section" id="approach" aria-labelledby="approach-title">
@@ -308,7 +282,6 @@ export default async function StudioPage({ params }: PageProps<"/behelit/[lang]"
         <Hero copy={copy} />
         <Selected copy={copy} lang={lang} />
         <Index copy={copy} lang={lang} />
-        <Shelved copy={copy} lang={lang} />
         <Approach copy={copy} />
         <Contact copy={copy} />
       </main>

@@ -191,18 +191,6 @@ export function ProductLanding({
           </ol>
         </section>
 
-        {copy.standing ? (
-          <section className="ps-standing ps-frame" aria-labelledby="ps-standing-title">
-            <p className="ps-eyebrow">{copy.standing.eyebrow}</p>
-            <h2 id="ps-standing-title">{copy.standing.title}</h2>
-            <div className="ps-standing-body">
-              {copy.standing.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
         <section className="ps-closing ps-frame" aria-label={product.name}>
           <p className="ps-closing-line">{copy.closing}</p>
           <Cta product={product} shell={shell} lang={lang} />

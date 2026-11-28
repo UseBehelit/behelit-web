@@ -13,8 +13,6 @@ export interface SiteCopy {
   hero: { eyebrow: string; title: string; lede: string };
   features: { eyebrow: string; title: string; items: Feature[] };
   facts: string[];
-  /** Shown for products that are not on sale: where it stands, honestly. */
-  standing?: { eyebrow: string; title: string; body: string[] };
   closing: string;
 }
 

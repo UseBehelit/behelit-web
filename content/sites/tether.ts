@@ -7,14 +7,14 @@ export const copy: LocalizedSiteCopy = {
     meta: {
       title: "Tether — Relational intelligence",
       description:
-        "An AI companion for the people in your life, designed in full and shelved by choice. A Behelit case study.",
+        "An AI companion for the people in your life. A Behelit concept.",
     },
     hero: {
       eyebrow: "Relational intelligence",
       title: "Keep the people who matter in orbit.",
-      lede: "Tether was designed as a companion for your relationships: a map of the people in your life and SAGE, an AI guide that helps you stay close to them. It was built through sign-in and then shelved.",
+      lede: "Tether is a companion for your relationships: a map of the people in your life, and SAGE, an AI guide that helps you stay close to them.",
     },
-    facts: ["iOS & Android", "Email, Apple & Google sign-in", "Complete OLED design", "Shelved by choice"],
+    facts: ["iOS & Android", "Email, Apple & Google sign-in", "Complete OLED design", "AI guide"],
     features: {
       eyebrow: "The design",
       title: "Five screens, one quiet black.",
@@ -33,28 +33,20 @@ export const copy: LocalizedSiteCopy = {
         },
       ],
     },
-    standing: {
-      eyebrow: "Why it stopped",
-      title: "Shelved by choice.",
-      body: [
-        "Past sign-in, Tether's value would have come almost entirely from a third-party AI model. The studio decided not to build thin wrappers around someone else's model: they are easy to copy and hard to own.",
-        "The design system, the five screens and their states remain as a complete study of what the product would have been.",
-      ],
-    },
     closing: "Close is a practice, not a feature.",
   },
   tr: {
     meta: {
       title: "Tether — İlişkisel zekâ",
       description:
-        "Hayatındaki insanlar için bir yapay zekâ yardımcısı; tasarımı tamamlandı, bilinçli olarak rafa kaldırıldı. Bir Behelit vaka çalışması.",
+        "Hayatındaki insanlar için bir yapay zekâ yardımcısı. Bir Behelit konsepti.",
     },
     hero: {
       eyebrow: "İlişkisel zekâ",
       title: "Önemli insanları yörüngende tut.",
-      lede: "Tether ilişkilerin için bir yardımcı olarak tasarlandı: hayatındaki insanların haritası ve onlara yakın kalmana yardım eden yapay zekâ rehberi SAGE. Giriş akışına kadar geliştirildi, sonra rafa kaldırıldı.",
+      lede: "Tether ilişkilerin için bir yardımcı: hayatındaki insanların haritası ve onlara yakın kalmana yardım eden yapay zekâ rehberi SAGE.",
     },
-    facts: ["iOS ve Android", "E-posta, Apple ve Google girişi", "Eksiksiz OLED tasarım", "Bilinçli olarak durduruldu"],
+    facts: ["iOS ve Android", "E-posta, Apple ve Google girişi", "Eksiksiz OLED tasarım", "Yapay zekâ rehberi"],
     features: {
       eyebrow: "Tasarım",
       title: "Beş ekran, tek bir sessiz siyah.",
@@ -71,14 +63,6 @@ export const copy: LocalizedSiteCopy = {
           title: "Kayıt",
           body: "Her insanla yaşanan anların kaydı, haritayı besler. E-posta, Apple ve Google ile giriş uçtan uca çalışır.",
         },
-      ],
-    },
-    standing: {
-      eyebrow: "Neden durdu",
-      title: "Bilinçli olarak rafa kaldırıldı.",
-      body: [
-        "Girişten sonra Tether'in değeri neredeyse tamamen üçüncü taraf bir yapay zekâ modelinden gelecekti. Stüdyo, başkasının modelinin etrafına ince sarmalayıcılar yapmamaya karar verdi: kopyalaması kolay, sahiplenmesi zor.",
-        "Tasarım sistemi, beş ekran ve durumları, ürünün ne olacağının eksiksiz bir çalışması olarak duruyor.",
       ],
     },
     closing: "Yakınlık bir özellik değil, bir pratiktir.",

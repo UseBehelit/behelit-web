@@ -4,11 +4,15 @@
  * The studio site renders this list; product sites read their own entry for
  * store links and status. Copy is per locale; anything that does not change
  * between languages (names, links, colours) is not.
+ *
+ * Tone: present every product on its strengths. Status labels stay neutral
+ * (in development, concept, private beta); the site never explains store
+ * rejections, why a product was paused, or internal business decisions.
  */
 
 import type { Locale, ProductId } from "@/lib/sites";
 
-export type ProductStatus = "live" | "playable" | "unreleased" | "shelved" | "internal";
+export type ProductStatus = "live" | "playable" | "in-development" | "concept" | "private";
 
 type Localized = Record<Locale, string>;
 
@@ -21,7 +25,7 @@ export interface Product {
   summary: Localized;
   platform: string;
   status: ProductStatus;
-  /** Short qualifier shown with the status, e.g. why it is unreleased. */
+  /** Short qualifier shown with the status. */
   statusNote?: Localized;
   year: number;
   /** Where the product lives on the web. */
@@ -42,8 +46,7 @@ export const products: readonly Product[] = [
       tr: "Gecenin geride bıraktığını okuyan bir rüya günlüğü. Stüdyonun en özenli arayüzü: obsidyen zemin, kor altını, editoryal tipografi.",
     },
     platform: "iOS",
-    status: "unreleased",
-    statusNote: { en: "Not yet through App Store review", tr: "App Store incelemesini henüz geçmedi" },
+    status: "in-development",
     year: 2026,
     url: "https://soulen.behelit.dev",
     colors: { ground: "#080604", ink: "#F5EBDD", accent: "#F59E0B" },
@@ -115,11 +118,11 @@ export const products: readonly Product[] = [
     name: "Bonfire",
     kind: { en: "Social network for players", tr: "Oyuncular için sosyal ağ" },
     summary: {
-      en: "Feeds, reviews and lists for people who play games. Client and backend were built; it was stopped before launch because infrastructure cost would grow ahead of revenue.",
-      tr: "Oyun oynayanlar için akış, inceleme ve listeler. İstemci ve backend yazıldı; altyapı maliyeti gelirden önce büyüyeceği için yayından önce durduruldu.",
+      en: "Feeds, reviews and lists for people who play games, with profiles, themes and badges. A complete client and backend.",
+      tr: "Oyun oynayanlar için akış, inceleme ve listeler; profiller, temalar ve rozetlerle. Eksiksiz bir istemci ve backend.",
     },
     platform: "iOS · Android",
-    status: "shelved",
+    status: "concept",
     year: 2026,
     url: "https://bonfire.behelit.dev",
     colors: { ground: "#0A0A0C", ink: "#F2EEEC", accent: "#FF5500" },
@@ -129,11 +132,11 @@ export const products: readonly Product[] = [
     name: "Tether",
     kind: { en: "Relational intelligence", tr: "İlişkisel zekâ" },
     summary: {
-      en: "An AI companion for the people in your life, designed in full and built through authentication. Stopped by choice: the studio no longer builds thin AI wrappers.",
-      tr: "Hayatındaki insanlar için bir yapay zekâ yardımcısı; tasarımı tamamlandı, kimlik doğrulamaya kadar geliştirildi. Bilinçli olarak durduruldu: stüdyo artık ince yapay zekâ sarmalayıcıları geliştirmiyor.",
+      en: "An AI companion for the people in your life: a map of your relationships and SAGE, a guide for staying close.",
+      tr: "Hayatındaki insanlar için bir yapay zekâ yardımcısı: ilişkilerinin haritası ve yakın kalman için bir rehber olan SAGE.",
     },
     platform: "iOS · Android",
-    status: "shelved",
+    status: "concept",
     year: 2026,
     url: "https://tether.behelit.dev",
     colors: { ground: "#000000", ink: "#F8FAFC", accent: "#06B6D4" },
@@ -147,8 +150,7 @@ export const products: readonly Product[] = [
       tr: "Ajan tabanlı geliştirme ve bilimsel düşünme üzerine uzun dersler; pasajların arasında sorular. Stüdyonun kendi çalışması için yapıldı.",
     },
     platform: "iOS",
-    status: "internal",
-    statusNote: { en: "TestFlight", tr: "TestFlight" },
+    status: "private",
     year: 2026,
     url: "https://awaittoken.behelit.dev",
     colors: { ground: "#15161A", ink: "#ECE7DD", accent: "#ECE7DD" },

@@ -28,7 +28,7 @@ const en = {
       { value: "08", label: "products" },
       { value: "03", label: "on the App Store" },
       { value: "01", label: "playable on the web" },
-      { value: "02", label: "stopped on purpose" },
+      { value: "11", label: "languages" },
     ],
   },
   selected: {
@@ -40,11 +40,6 @@ const en = {
     eyebrow: "Index",
     title: "Everything the studio has made.",
     columns: { no: "No.", product: "Product", platform: "Platform", status: "Status" },
-  },
-  shelved: {
-    eyebrow: "Shelved",
-    title: "Stopped on purpose.",
-    lede: "Not everything should ship. Two products were taken far and then stopped; the reasons are part of the work.",
   },
   approach: {
     eyebrow: "Approach",
@@ -63,8 +58,8 @@ const en = {
         body: "Local-first wherever it can be. No accounts, advertising or tracking that a product does not need to do its job.",
       },
       {
-        name: "Know when to stop",
-        body: "Cost and purpose are weighed before each next step. Shelving a product is a decision, not a failure.",
+        name: "Craft in the details",
+        body: "Typography, motion and copy get the same care as architecture. Every screen is designed, not assembled.",
       },
     ],
   },
@@ -80,9 +75,9 @@ const en = {
   status: {
     live: "Live",
     playable: "Playable",
-    unreleased: "Unreleased",
-    shelved: "Shelved",
-    internal: "Internal",
+    "in-development": "In development",
+    concept: "Concept",
+    private: "Private beta",
   } satisfies Record<ProductStatus, string>,
   appStore: "App Store",
   notFound: {
@@ -110,7 +105,7 @@ const tr: StudioCopy = {
       { value: "08", label: "ürün" },
       { value: "03", label: "App Store'da" },
       { value: "01", label: "web'de oynanabilir" },
-      { value: "02", label: "bilinçli olarak durduruldu" },
+      { value: "11", label: "dil" },
     ],
   },
   selected: {
@@ -122,11 +117,6 @@ const tr: StudioCopy = {
     eyebrow: "Dizin",
     title: "Stüdyonun yaptığı her şey.",
     columns: { no: "No.", product: "Ürün", platform: "Platform", status: "Durum" },
-  },
-  shelved: {
-    eyebrow: "Rafta",
-    title: "Bilinçli olarak durduruldu.",
-    lede: "Her şey yayınlanmamalı. İki ürün epey ilerletildi, sonra durduruldu; gerekçeleri de işin bir parçası.",
   },
   approach: {
     eyebrow: "Yaklaşım",
@@ -145,8 +135,8 @@ const tr: StudioCopy = {
         body: "Mümkün olan her yerde cihazda çalışır. Ürünün işini yapması için gerekmeyen hesap, reklam ya da takip yoktur.",
       },
       {
-        name: "Durmayı bilmek",
-        body: "Her adımdan önce maliyet ve amaç tartılır. Bir ürünü rafa kaldırmak başarısızlık değil, bir karardır.",
+        name: "Ayrıntıda zanaat",
+        body: "Tipografi, hareket ve metin, mimariyle aynı özeni görür. Her ekran bir araya getirilmez, tasarlanır.",
       },
     ],
   },
@@ -162,9 +152,9 @@ const tr: StudioCopy = {
   status: {
     live: "Yayında",
     playable: "Oynanabilir",
-    unreleased: "Yayınlanmadı",
-    shelved: "Rafta",
-    internal: "Dahili",
+    "in-development": "Geliştiriliyor",
+    concept: "Konsept",
+    private: "Kapalı beta",
   },
   appStore: "App Store",
   notFound: {
