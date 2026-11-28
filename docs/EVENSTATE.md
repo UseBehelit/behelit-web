@@ -11,7 +11,7 @@ Implemented locally on 2026-10-04 for `https://evenstate.behelit.dev/`. No push,
 - `proxy.ts`: the single host-routing layer, replacing the scaffold rewrite in `next.config.ts`.
 - `app/evenstate/[...path]/page.tsx` and `not-found.tsx`: actual 404 for unknown Evenstate paths, including unpublished legal paths.
 - `app/evenstate/robots.txt/route.ts`, `sitemap.xml/route.ts`: product-only discovery endpoints.
-- `scripts/test-evenstate-routing.mjs`: built-in Node test runner plus existing TypeScript compiler; no added dependencies.
+- `scripts/test-routing.mjs (was test-evenstate-routing.mjs)`: built-in Node test runner plus existing TypeScript compiler; no added dependencies.
 - No new analytics. Existing analytics packages are installed but no active shared analytics components were found in the inspected web layouts. The website makes no blanket tracking or encryption guarantees.
 - Existing Behelit homepage, typography, product/legal pages, metadata and static files are untouched. There was no `vercel.json`, Proxy/middleware, API route, robots or sitemap beyond the scaffold's rewrite; normal unknown-host/preview behavior remains Behelit.
 
@@ -51,7 +51,7 @@ The four main images total **249,694 bytes**, down from 3,130,189 bytes. Next Im
 - Static Evenstate HTML is a separate route from Behelit HTML and does not render from request-dependent host data. Proxy adds `Vary: Host`; preview/local product responses also receive `X-Robots-Tag: noindex, nofollow` and `Cache-Control: private, no-store`. Repeated alternating local host requests verified content isolation. Deployed CDN cache behavior remains a post-deployment check, not a claim from local testing.
 - Homepage canonical and social URLs are fixed to `https://evenstate.behelit.dev/`, never inferred from request headers. Next serializes origin-only canonical/OG URLs without a trailing slash; these normalize to the same `/` URL. Unknown pages have no homepage canonical and are non-indexable.
 - Evenstate discovery endpoints list only the production homepage. Behelit's existing absence of robots/sitemap (404) is preserved.
-- On a development server or a Vercel Preview only, `/?evenstate-preview=1` explicitly selects the product. Normal previews still show Behelit. No deployed settings need changing. Production ignores this selector. Product preview metadata and responses are non-indexable. Internal paths still canonicalize; use the documented selector rather than `/evenstate` to preview.
+- On a development server or a Vercel Preview only, `/?site=evenstate` (formerly `?evenstate-preview=1`) explicitly selects the product. Normal previews still show Behelit. No deployed settings need changing. Production ignores this selector. Product preview metadata and responses are non-indexable. Internal paths still canonicalize; use the documented selector rather than `/evenstate` to preview.
 
 ## Reproduce locally
 
@@ -59,7 +59,7 @@ The four main images total **249,694 bytes**, down from 3,130,189 bytes. Next Im
 npm run build
 npm start -- --hostname 0.0.0.0 --port 3107
 # In another terminal:
-npm run test:evenstate
+npm run test:routing
 npm run lint
 ./node_modules/.bin/tsc --noEmit
 curl -i -H 'Host: evenstate.behelit.dev' 'http://localhost:3107/?campaign=local'
@@ -68,9 +68,9 @@ curl -i -H 'Host: www.behelit.dev' http://localhost:3107/
 curl -i -H 'Host: evenstate.behelit.dev' http://localhost:3107/missing
 ```
 
-Browser: `http://evenstate.localhost:3107/`. This worked in the verification Chromium browser without an OS hosts change. If another browser cannot resolve the local subdomain, use a dev server (`npm run dev`) and `http://localhost:3000/?evenstate-preview=1`. Do not point real DNS at the local server.
+Browser: `http://evenstate.localhost:3107/`. This worked in the verification Chromium browser without an OS hosts change. If another browser cannot resolve the local subdomain, use a dev server (`npm run dev`) and `http://localhost:3000/?site=evenstate`. Do not point real DNS at the local server.
 
-On an existing Vercel Preview: `https://<existing-preview-host>/?evenstate-preview=1`. The preview override and production restrictions are unit-tested; no hosted preview was created or inspected.
+On an existing Vercel Preview: `https://<existing-preview-host>/?site=evenstate`. The preview override and production restrictions are unit-tested; no hosted preview was created or inspected.
 
 ## Verification results
 

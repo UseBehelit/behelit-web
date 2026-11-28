@@ -26,21 +26,28 @@ npm run lint
 
 ## Editing content
 
-### Evenstate
+### Sites and subdomains
 
-`app/evenstate/` contains the independent product marketing page, layout,
-stylesheet, metadata and 404. `proxy.ts` selects it for `evenstate.behelit.dev`
-while preserving Behelit and existing product routes. The internal `/evenstate`
-path redirects to the canonical product host; it is not another landing-page URL.
+One deployment serves the studio site and every product subdomain. The
+registry in `lib/sites.ts` lists each product's host, whether its site is
+ready, and which locales it publishes; `proxy.ts` reads it to route by the
+HTTP `Host` header. Each product lives in `app/<id>/[lang]/` with its own root
+layout, fonts and stylesheet, and its public files in `public/<id>/assets/`.
 
-Locally, use `http://evenstate.localhost:3000`, or, with `npm run dev`,
-`http://localhost:3000/?evenstate-preview=1`. The explicit query override also
-works on Vercel Preview deployments, is non-indexable, and is disabled in
-production. Normal preview URLs still show Behelit.
+- English is the default locale and has no prefix (`nox.behelit.dev/privacy`);
+  Turkish lives under `/tr`. `/en/...` redirects to the unprefixed URL.
+- Internal paths (`/evenstate/...`) and the old studio legal URLs
+  (`behelit.dev/nox/privacy`) redirect to the product host once its site is
+  ready. Until then, the old URLs keep serving as before and the subdomain
+  redirects to the studio home.
+- Locally, use `http://<id>.localhost:3000`. On a dev server or a Vercel
+  Preview, `?site=<id>` selects a product for the rest of the session
+  (`?site=behelit` clears it). Production ignores both; previews are
+  non-indexable.
 
-See [the Evenstate handoff](docs/EVENSTATE.md) for assets and licenses, routing,
-verification commands, limitations, and user-owned domain/DNS setup. Run
-`npm run test:evenstate` against a production server on port 3107.
+Run `npm run test:routing` against a production server on port 3107. See
+[the Evenstate handoff](docs/EVENSTATE.md) for that product's assets and
+licenses.
 
 **Apps — `content/relics.ts`.** The only place app data lives. Each entry
 becomes one altar and one panel, in array order:

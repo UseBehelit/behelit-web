@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { localeParams } from "@/lib/sites";
 import "./globals.css";
 
 const jakarta = localFont({
   src: [
-    { path: "../../assets/evenstate/fonts/PlusJakartaSans-400.ttf", weight: "400" },
-    { path: "../../assets/evenstate/fonts/PlusJakartaSans-500.ttf", weight: "500" },
-    { path: "../../assets/evenstate/fonts/PlusJakartaSans-600.ttf", weight: "600" },
+    { path: "../../../assets/evenstate/fonts/PlusJakartaSans-400.ttf", weight: "400" },
+    { path: "../../../assets/evenstate/fonts/PlusJakartaSans-500.ttf", weight: "500" },
+    { path: "../../../assets/evenstate/fonts/PlusJakartaSans-600.ttf", weight: "600" },
   ],
   display: "swap",
   variable: "--font-evenstate",
@@ -27,11 +28,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#FCF9F3", colorScheme: "light" };
 
-export default function EvenstateLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return localeParams("evenstate");
+}
+
+export default async function EvenstateLayout({ children, params }: LayoutProps<"/evenstate/[lang]">) {
+  const { lang } = await params;
   return (
-    <html lang="en" className={`evenstate ${jakarta.variable}`}>
+    <html lang={lang} className={`evenstate ${jakarta.variable}`}>
       <body>{children}</body>
     </html>
   );
