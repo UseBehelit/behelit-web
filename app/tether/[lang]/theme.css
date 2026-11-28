@@ -1,0 +1,56 @@
+/* Tether: the OLED system — true black, cyan for connection, gold for attention. */
+:root {
+  --bg: #000000;
+  --surface: #080b12;
+  --surface-2: #0f172a;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #06b6d4;
+  --accent-ink: #001f26;
+  --gold: #e9c349;
+
+  --f-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --f-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --f-mono: var(--font-mono), ui-monospace, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.04em;
+}
+.ps-feature-no {
+  color: var(--gold);
+}
+
+.tt-wrap {
+  position: relative;
+  width: min(460px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tt-orbit {
+  width: 100%;
+  height: auto;
+}
+.tt-bubble {
+  width: 88%;
+  margin-top: -36px;
+  padding: 18px 20px;
+  border-radius: 20px 20px 20px 6px;
+  background: #0f172a;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.tt-sage {
+  margin-bottom: 6px;
+  font: 600 11px/1 var(--f-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.tt-note {
+  margin-top: 14px;
+  font: 500 10px/1 var(--f-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #475569;
+}

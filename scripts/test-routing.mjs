@@ -16,8 +16,8 @@ function load(source, env, localRequire = require) {
   new Function('require', 'exports', 'process', source)(localRequire, exports, { env: { NODE_ENV: 'production', ...env } });
   return exports;
 }
-function route(path, host, env = {}, extraHeaders = {}) {
-  const sites = load(sitesSource, env);
+function route(path, host, env = {}, extraHeaders = {}, registry = sitesSource) {
+  const sites = load(registry, env);
   const proxy = load(proxySource, env, (id) => (id === './lib/sites' ? sites : require(id)));
   return proxy.proxy(new NextRequest(`http://localhost:3107${path}`, { headers: { host, ...extraHeaders } }));
 }
@@ -30,8 +30,19 @@ test('exact, case-normalized host matching; query survives; forwarded hosts igno
     assert.equal(target.search, '?source=test&a=one%20two');
   }
   for (const host of ['behelit.dev', 'www.behelit.dev', 'preview.vercel.app', 'evil-evenstate.behelit.dev', 'evenstate.behelit.dev.attacker.test']) {
-    assert.equal(route('/', host, {}, { 'x-forwarded-host': 'evenstate.behelit.dev' }).headers.get('x-middleware-next'), '1');
+    assert.equal(rewritten(route('/', host, {}, { 'x-forwarded-host': 'evenstate.behelit.dev' })).pathname, '/behelit/en');
   }
+});
+test('the studio publishes English at the root and Turkish under /tr', () => {
+  assert.equal(rewritten(route('/tr', 'www.behelit.dev')).pathname, '/behelit/tr');
+  assert.equal(rewritten(route('/robots.txt', 'www.behelit.dev')).pathname, '/behelit/robots.txt');
+  assert.equal(rewritten(route('/favicon.ico', 'www.behelit.dev')).pathname, '/behelit/assets/icon-32.png');
+  assert.equal(rewritten(route('/', 'localhost:3107')).pathname, '/behelit/en');
+  assert.equal(route('/en', 'www.behelit.dev').status, 308);
+  const internal = route('/behelit/tr', 'www.behelit.dev');
+  assert.equal(internal.status, 308);
+  assert.equal(internal.headers.get('location'), 'https://www.behelit.dev/tr');
+  assert.equal(route('/behelit/assets/og/en', 'www.behelit.dev').headers.get('x-middleware-next'), '1');
 });
 test('locale prefixes: default locale has none, unpublished locales stay in the product 404', () => {
   assert.equal(rewritten(route('/privacy', 'evenstate.behelit.dev')).pathname, '/evenstate/en/privacy');
@@ -45,19 +56,45 @@ test('locale prefixes: default locale has none, unpublished locales stay in the 
   assert.equal(rewritten(route('/tr', 'evenstate.behelit.dev')).pathname, '/evenstate/en/tr');
 });
 test('a subdomain whose site is not ready redirects to the studio home', () => {
-  for (const host of ['nox.behelit.dev', 'anchor.behelit.dev', 'awaittoken.behelit.dev']) {
-    const response = route('/privacy', host);
-    assert.equal(response.status, 307);
-    assert.equal(response.headers.get('location'), 'https://www.behelit.dev/');
+  const unready = sitesSource.replace('id: "nox", host: "nox.behelit.dev", ready: true', 'id: "nox", host: "nox.behelit.dev", ready: false');
+  assert.notEqual(unready, sitesSource);
+  const response = route('/privacy', 'nox.behelit.dev', {}, {}, unready);
+  assert.equal(response.status, 307);
+  assert.equal(response.headers.get('location'), 'https://www.behelit.dev/');
+  // Its legal pages keep working on the old studio URLs until the site ships.
+  for (const host of ['www.behelit.dev', 'behelit.dev']) {
+    assert.equal(route('/nox/privacy', host, {}, {}, unready).headers.get('x-middleware-next'), '1');
   }
-  // Their legal pages keep working on the old studio URLs until the site ships.
-  assert.equal(route('/nox/privacy', 'www.behelit.dev').headers.get('x-middleware-next'), '1');
+});
+test('every product host serves its own site, in English and Turkish', () => {
+  for (const id of ['nox', 'anchor', 'soulen', 'bonfire', 'tether', 'awaittoken']) {
+    assert.equal(rewritten(route('/', `${id}.behelit.dev`)).pathname, `/${id}/en`);
+    assert.equal(rewritten(route('/tr', `${id}.behelit.dev`)).pathname, `/${id}/tr`);
+  }
+});
+test('the old studio legal URLs from App Store listings redirect to the product hosts', () => {
+  const urls = {
+    '/anchor/privacy': 'https://anchor.behelit.dev/privacy',
+    '/nox/privacy': 'https://nox.behelit.dev/privacy',
+    '/soulen/privacy': 'https://soulen.behelit.dev/privacy',
+    '/soulen/terms': 'https://soulen.behelit.dev/terms',
+    '/soulen/account-deletion': 'https://soulen.behelit.dev/account-deletion',
+    '/bonfire/privacy': 'https://bonfire.behelit.dev/privacy',
+    '/bonfire/terms': 'https://bonfire.behelit.dev/terms',
+  };
+  for (const host of ['www.behelit.dev', 'behelit.dev']) {
+    for (const [path, location] of Object.entries(urls)) {
+      const response = route(path, host);
+      assert.equal(response.status, 308, path);
+      assert.equal(response.headers.get('location'), location);
+    }
+  }
 });
 test('local and preview selectors cannot select a product on a production deployment', () => {
   const production = { VERCEL: '1', VERCEL_ENV: 'production' };
-  assert.equal(route('/', 'evenstate.localhost', production).headers.get('x-middleware-next'), '1');
-  assert.equal(route('/?site=evenstate', 'preview.vercel.app', production).headers.get('x-middleware-next'), '1');
-  assert.equal(route('/', 'preview.vercel.app', production, { cookie: 'behelit-site=evenstate' }).headers.get('x-middleware-next'), '1');
+  assert.equal(rewritten(route('/', 'evenstate.localhost', production)).pathname, '/behelit/en');
+  assert.equal(rewritten(route('/?site=evenstate', 'preview.vercel.app', production)).pathname, '/behelit/en');
+  assert.equal(rewritten(route('/', 'preview.vercel.app', production, { cookie: 'behelit-site=evenstate' })).pathname, '/behelit/en');
 });
 test('preview selector sets a cookie, then routes every path of the session', () => {
   const env = { VERCEL: '1', VERCEL_ENV: 'preview' };
@@ -69,13 +106,13 @@ test('preview selector sets a cookie, then routes every path of the session', ()
   assert.equal(rewritten(page).pathname, '/evenstate/en/support');
   assert.equal(page.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.match(route('/?site=behelit', 'preview.vercel.app', env).headers.get('set-cookie'), /behelit-site=;/);
-  assert.equal(route('/', 'preview.vercel.app', env).headers.get('x-middleware-next'), '1');
+  assert.equal(rewritten(route('/', 'preview.vercel.app', env)).pathname, '/behelit/en');
 });
 test('assets and APIs pass through; unknown product pages remain in the product namespace', () => {
   for (const path of ['/_next/static/test.js', '/_next/image?url=test', '/api', '/api/anything', '/evenstate/assets/hero-brain-body.webp', '/file.svg']) {
     assert.equal(route(path, 'evenstate.behelit.dev').headers.get('x-middleware-next'), '1');
   }
-  for (const path of ['/missing', '/soulen/privacy']) {
+  for (const path of ['/missing', '/nothing/here']) {
     assert.equal(rewritten(route(path, 'evenstate.behelit.dev')).pathname, `/evenstate/en${path}`);
   }
   for (const path of ['/robots.txt', '/sitemap.xml']) {
@@ -116,9 +153,10 @@ test('HTTP: distinct host content and metadata remain correct across alternating
         assert.equal(new URL(response.body.match(/rel="canonical" href="([^"]+)"/)[1]).href, 'https://evenstate.behelit.dev/');
         assert.equal(new URL(response.body.match(/property="og:url" content="([^"]+)"/)[1]).href, 'https://evenstate.behelit.dev/');
         assert.match(response.body, /https:\/\/evenstate.behelit.dev\/evenstate\/assets\/social.png/);
-        assert.doesNotMatch(response.body, /paper-grain|font-cormorant/);
+        assert.doesNotMatch(response.body, /Software,/);
       } else {
-        assert.match(response.body, /paper-grain/);
+        assert.match(response.body, /<title>Behelit — Independent software studio<\/title>/);
+        assert.equal(new URL(response.body.match(/rel="canonical" href="([^"]+)"/)[1]).href, 'https://www.behelit.dev/');
         assert.doesNotMatch(response.body, /Make space for your|font-evenstate/);
       }
     }
@@ -129,7 +167,7 @@ test('HTTP: query rewrite, non-indexable local host, real product 404, no prefix
   assert.equal(response.status, 200);
   assert.match(response.headers['x-middleware-rewrite'], /\/evenstate\/en\?campaign=local$/);
   assert.match((await request('/', 'evenstate.localhost:3107')).headers['x-robots-tag'], /noindex/);
-  for (const path of ['/missing', '/soulen/privacy', '/privacy/missing', '/terms/missing', '/missing.png']) {
+  for (const path of ['/missing', '/nothing/here', '/privacy/missing', '/terms/missing', '/missing.png']) {
     const missing = await request(path);
     assert.equal(missing.status, 404, path);
     assert.match(missing.body, /A little off the path/);
@@ -147,7 +185,6 @@ test('HTTP: Evenstate legal pages have unique canonicals, correct contact, and h
     assert.doesNotMatch(response.body, /support@behelit.dev/);
     assert.equal(response.body.match(/rel="canonical" href="([^"]+)"/)[1], `https://evenstate.behelit.dev${path}`);
     assert.equal((response.body.match(/<h1[ >]/g) ?? []).length, 1);
-    assert.equal((await request(path, 'behelit.dev')).status, 404);
     assert.equal((await request(path, 'www.behelit.dev')).status, 404);
     const duplicate = await request(`/evenstate${path}`, 'behelit.dev');
     assert.equal(duplicate.status, 308);
@@ -159,8 +196,14 @@ test('HTTP: Evenstate legal pages have unique canonicals, correct contact, and h
 });
 test('HTTP: legal pages on original host, framework files, public artwork, icons and discovery routes', async () => {
   for (const path of ['/anchor/privacy', '/nox/privacy', '/soulen/privacy', '/soulen/terms', '/soulen/account-deletion', '/bonfire/privacy', '/bonfire/terms']) {
-    const response = await request(path, 'www.behelit.dev');
+    const [, id, doc] = path.split('/');
+    const legacy = await request(path, 'www.behelit.dev');
+    assert.equal(legacy.status, 308, path);
+    assert.equal(legacy.headers.location, `https://${id}.behelit.dev/${doc}`);
+    const response = await request(`/${doc}`, `${id}.behelit.dev`);
     assert.equal(response.status, 200, path);
+    assert.equal(response.body.match(/rel="canonical" href="([^"]+)"/)[1], `https://${id}.behelit.dev/${doc}`);
+    assert.equal((await request(`/tr/${doc}`, `${id}.behelit.dev`)).status, 404, `${path} tr`);
     assert.match(response.body, /app@behelit.dev/);
     assert.doesNotMatch(response.body, /support@behelit.dev/);
   }
@@ -172,8 +215,48 @@ test('HTTP: legal pages on original host, framework files, public artwork, icons
   }
   assert.match((await request('/robots.txt')).body, /Sitemap: https:\/\/evenstate.behelit.dev\/sitemap.xml/);
   assert.match((await request('/sitemap.xml')).body, /<loc>https:\/\/evenstate.behelit.dev\/<\/loc>/);
-  // Behelit had no robots, sitemap or APIs before this change; do not add product responses there.
-  for (const path of ['/robots.txt', '/sitemap.xml', '/api/not-implemented']) {
-    assert.equal((await request(path, 'behelit.dev')).status, 404, path);
+  // The studio has its own discovery files, never a product's.
+  assert.match((await request('/robots.txt', 'www.behelit.dev')).body, /Sitemap: https:\/\/www.behelit.dev\/sitemap.xml/);
+  assert.match((await request('/sitemap.xml', 'www.behelit.dev')).body, /<loc>https:\/\/www.behelit.dev\/tr<\/loc>/);
+  assert.equal((await request('/api/not-implemented', 'www.behelit.dev')).status, 404);
+});
+test('HTTP: studio in both languages, its 404, and its share image', async () => {
+  const tr = await request('/tr', 'www.behelit.dev');
+  assert.equal(tr.status, 200);
+  assert.match(tr.body, /<html lang="tr"/);
+  assert.match(tr.body, /Yazılım,/);
+  assert.match(tr.body, /hrefLang="en" href="https:\/\/www.behelit.dev\/?"/);
+  assert.match(tr.body, /rel="canonical" href="https:\/\/www.behelit.dev\/tr"/);
+  const missing = await request('/tr/nothing', 'www.behelit.dev');
+  assert.equal(missing.status, 404);
+  assert.match(missing.body, /Burada bir şey yok/);
+  const og = await request('/behelit/assets/og/en', 'www.behelit.dev');
+  assert.equal(og.status, 200);
+  assert.equal(og.headers['content-type'], 'image/png');
+  for (const id of ['soulen', 'evenstate', 'kindlydie', 'nox', 'anchor', 'bonfire', 'tether', 'awaittoken']) {
+    assert.equal((await request(`/behelit/assets/apps/${id}.webp`, 'www.behelit.dev')).status, 200, id);
   }
+});
+test('HTTP: every product site in both languages, with its own 404, discovery files and share image', async () => {
+  for (const id of ['nox', 'anchor', 'soulen', 'bonfire', 'tether', 'awaittoken']) {
+    const host = `${id}.behelit.dev`;
+    for (const [path, lang] of [['/', 'en'], ['/tr', 'tr']]) {
+      const page = await request(path, host);
+      assert.equal(page.status, 200, `${id} ${path}`);
+      assert.match(page.body, new RegExp(`<html lang="${lang}"`));
+      assert.equal((page.body.match(/<h1[ >]/g) ?? []).length, 1, `${id} ${path} h1`);
+      assert.doesNotMatch(page.body, /Software,|Yazılım,/);
+    }
+    assert.equal((await request('/missing', host)).status, 404, `${id} 404`);
+    assert.match((await request('/robots.txt', host)).body, new RegExp(`Sitemap: https://${id}.behelit.dev/sitemap.xml`));
+    assert.match((await request('/sitemap.xml', host)).body, new RegExp(`<loc>https://${id}.behelit.dev/tr</loc>`));
+    const og = await request(`/${id}/assets/og/tr`, host);
+    assert.equal(og.status, 200, `${id} og`);
+    assert.equal(og.headers['content-type'], 'image/png');
+    assert.equal((await request('/favicon.ico', host)).status, 200, `${id} favicon`);
+  }
+  const nox = await request('/', 'nox.behelit.dev');
+  assert.match(nox.body, /apps\.apple\.com\/us\/app\/nox-star-map-night-sky\/id6804192340/);
+  const soulen = await request('/', 'soulen.behelit.dev');
+  assert.doesNotMatch(soulen.body, /apps\.apple\.com/);
 });
