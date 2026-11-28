@@ -1,0 +1,86 @@
+/* AwaitToken: a dark reading room — warm paper ink on graphite, a serif for passages. */
+:root {
+  --bg: #121316;
+  --surface: #1a1b1f;
+  --surface-2: #222328;
+  --ink: #ece7dd;
+  --muted: #a39d92;
+  --line: rgba(236, 231, 221, 0.11);
+  --accent: #d9b77e;
+  --accent-ink: #1a1408;
+
+  --f-display: var(--font-display), Georgia, serif;
+  --f-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --f-mono: var(--font-mono), ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+}
+
+.at-page {
+  width: min(420px, 100%);
+  padding: 30px 30px 24px;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 100px -50px rgba(217, 183, 126, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.at-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 500 11px/1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.at-passage {
+  font: 400 22px/1.5 var(--f-display);
+  color: var(--ink);
+}
+.at-question {
+  padding: 18px 18px 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface-2);
+}
+.at-q-label {
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.at-q {
+  font: italic 400 18px/1.45 var(--f-display);
+}
+.at-caret {
+  display: inline-block;
+  width: 9px;
+  height: 18px;
+  margin-top: 10px;
+  background: var(--accent);
+  animation: at-blink 1.1s steps(1) infinite;
+}
+@keyframes at-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.at-progress {
+  height: 2px;
+  background: var(--line);
+}
+.at-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.at-note {
+  text-align: center;
+  font: 500 10px/1 var(--f-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5d5950;
+}

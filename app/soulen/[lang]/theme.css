@@ -1,0 +1,89 @@
+/* Soulen: Obsidian & Ember — matte pitch ground, vein gold, editorial serif. */
+:root {
+  --bg: #080604;
+  --surface: #120e0a;
+  --surface-2: #1a140e;
+  --ink: #f5ebdd;
+  --muted: #b9ab98;
+  --line: rgba(245, 235, 221, 0.12);
+  --accent: #f59e0b;
+  --accent-ink: #1a0f02;
+  --core: #fde68a;
+
+  --f-display: var(--font-display), Georgia, serif;
+  --f-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --f-mono: var(--font-mono), ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.015em;
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 80% 10%, rgba(245, 158, 11, 0.09), transparent 70%),
+    var(--bg);
+}
+.soulen-entry {
+  position: relative;
+  width: min(460px, 100%);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: flex-end;
+}
+.soulen-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  opacity: 0.9;
+}
+.soulen-card {
+  position: relative;
+  margin: 0 0 6% 8%;
+  width: 84%;
+  padding: 26px 26px 22px;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  background: rgba(8, 6, 4, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.soulen-meta {
+  display: flex;
+  justify-content: space-between;
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.soulen-label {
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.soulen-card blockquote {
+  margin: 0 0 8px;
+  font: italic 500 21px/1.35 var(--f-display);
+  color: var(--ink);
+}
+.soulen-note {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.soulen-ai {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--core);
+  opacity: 0.75;
+}

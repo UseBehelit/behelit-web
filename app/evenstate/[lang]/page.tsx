@@ -40,7 +40,7 @@ export default function EvenstatePage() {
             <h1 id="hero-heading">Make space for your <span>mind and body.</span></h1>
             <p className="ev-lead">Build a daily rhythm with practices for your mind and body. When a moment feels difficult, find a guided place to begin.</p>
             <div className="ev-actions"><a className="ev-button" href="#daily">Explore Daily <Arrow /></a><a className="ev-text-link" href="#relief">Discover Relief <Arrow down /></a></div>
-            <p className="ev-availability">Made for iOS and Android.<br />Store download links are not available here yet.</p>
+            <p className="ev-availability"><a className="ev-text-link" href="https://apps.apple.com/us/app/evenstate-daily-calm/id6819051756">Download on the App Store <Arrow /></a><br />Available for iPhone.</p>
           </div>
           <figure className="ev-hero-art">
             <div className="ev-hero-halo" aria-hidden="true" />
@@ -101,7 +101,7 @@ export default function EvenstatePage() {
           <div className="ev-practice-details"><div><span className="ev-detail-number">01</span><div><h3>Make yourself comfortable.</h3><p>Adjust motion, haptics, and Relief audio to suit your preferences.</p></div></div><div><span className="ev-detail-number">02</span><div><h3>Know what you’re choosing.</h3><p>Practice pages include adaptations and references so you can understand what you’re choosing.</p></div></div><p className="ev-connection-note">External reference websites and support services require the relevant connection.</p></div>
         </section>
 
-        <section className="ev-closing" aria-labelledby="closing-heading"><div className="ev-container"><span className="ev-closing-mark" aria-hidden="true">✳</span><p className="ev-eyebrow">Come back to yourself</p><h2 id="closing-heading">A little space.<br />A daily rhythm.</h2><p>Explore daily practices for mind and body, with guided pauses for the moments in between.</p><div className="ev-actions"><a className="ev-button" href="#daily">Explore the daily routine <Arrow /></a><a className="ev-text-link" href="https://www.behelit.dev">About Behelit <Arrow /></a></div></div></section>
+        <section className="ev-closing" aria-labelledby="closing-heading"><div className="ev-container"><span className="ev-closing-mark" aria-hidden="true">✳</span><p className="ev-eyebrow">Come back to yourself</p><h2 id="closing-heading">A little space.<br />A daily rhythm.</h2><p>Explore daily practices for mind and body, with guided pauses for the moments in between.</p><div className="ev-actions"><a className="ev-button" href="#daily">Explore the daily routine <Arrow /></a><a className="ev-text-link" href="https://apps.apple.com/us/app/evenstate-daily-calm/id6819051756">Download on the App Store <Arrow /></a></div></div></section>
       </main>
 
       <footer className="ev-footer ev-container"><div className="ev-footer-top"><Brand /><nav aria-label="Footer navigation"><Link href="/privacy" prefetch={false}>Privacy</Link><Link href="/terms" prefetch={false}>Terms</Link><Link href="/support" prefetch={false}>Support</Link><a href="https://www.behelit.dev">Behelit <Arrow /></a></nav></div><div className="ev-footer-bottom"><p>Evenstate is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Consult a qualified healthcare professional for medical advice, diagnosis, or treatment.</p><p>Evenstate by Behelit.</p></div></footer>

@@ -52,12 +52,12 @@ export const studioRoute: SiteRoute<"behelit"> = {
 
 export const productRoutes: readonly ProductRoute[] = [
   { id: "evenstate", host: "evenstate.behelit.dev", ready: true, locales: ["en"] },
-  { id: "nox", host: "nox.behelit.dev", ready: false, locales: ["en"] },
-  { id: "anchor", host: "anchor.behelit.dev", ready: false, locales: ["en"] },
-  { id: "soulen", host: "soulen.behelit.dev", ready: false, locales: ["en"] },
-  { id: "bonfire", host: "bonfire.behelit.dev", ready: false, locales: ["en"] },
-  { id: "tether", host: "tether.behelit.dev", ready: false, locales: ["en"] },
-  { id: "awaittoken", host: "awaittoken.behelit.dev", ready: false, locales: ["en"] },
+  { id: "nox", host: "nox.behelit.dev", ready: true, locales: ["en", "tr"] },
+  { id: "anchor", host: "anchor.behelit.dev", ready: true, locales: ["en", "tr"] },
+  { id: "soulen", host: "soulen.behelit.dev", ready: true, locales: ["en", "tr"] },
+  { id: "bonfire", host: "bonfire.behelit.dev", ready: true, locales: ["en", "tr"] },
+  { id: "tether", host: "tether.behelit.dev", ready: true, locales: ["en", "tr"] },
+  { id: "awaittoken", host: "awaittoken.behelit.dev", ready: true, locales: ["en", "tr"] },
 ];
 
 export const siteRoutes: readonly SiteRoute[] = [studioRoute, ...productRoutes];

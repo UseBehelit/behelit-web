@@ -1,0 +1,34 @@
+/* Anchor: the spatial palette — near-black, cyan for exploring, amber for the chosen one. */
+:root {
+  --bg: #08080a;
+  --surface: #121216;
+  --surface-2: #19191f;
+  --ink: #f4f2ed;
+  --muted: #a6a6b2;
+  --line: #2a2a31;
+  --accent: #e9b879;
+  --accent-ink: #08080a;
+  --cyan: #8de8eb;
+
+  --f-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --f-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --f-mono: var(--font-mono), ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --radius: 20px;
+}
+
+.ps-eyebrow,
+.ps-feature-no {
+  color: var(--cyan);
+}
+.ps-hero-visual .anchor-field {
+  position: absolute;
+  inset: -8% -16%;
+  width: 132%;
+  height: 116%;
+}
+.ps-store {
+  background: linear-gradient(180deg, #f3cd95, var(--accent));
+  color: #2a1a05;
+}
