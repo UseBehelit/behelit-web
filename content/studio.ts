@@ -19,59 +19,10 @@ const en = {
       "Behelit designs, engineers and ships its own products: iOS apps, web and games, each taken from first sketch to release in-house.",
     ogTitle: "Software, built whole.",
   },
-  nav: { work: "Work", approach: "Approach", contact: "Contact", skip: "Skip to content", language: "Language" },
-  hero: {
-    eyebrow: "Independent software studio",
-    title: ["Software,", "built whole."],
-    lede: "Behelit designs, engineers and ships its own products: iOS apps, web and games. Each one is taken from first sketch to release in-house, without handoffs.",
-    stats: [
-      { value: "08", label: "products" },
-      { value: "03", label: "on the App Store" },
-      { value: "01", label: "playable on the web" },
-      { value: "11", label: "languages" },
-    ],
-  },
-  selected: {
-    eyebrow: "Selected work",
-    title: "Three to start with.",
-    visit: "Visit site",
-  },
-  index: {
-    eyebrow: "Index",
-    title: "Everything the studio has made.",
-    columns: { no: "No.", product: "Product", platform: "Platform", status: "Status" },
-  },
-  approach: {
-    eyebrow: "Approach",
-    title: "How the studio works.",
-    principles: [
-      {
-        name: "One owner",
-        body: "Product, design, engineering and release stay with one owner from start to finish. Nothing is lost in handoffs, because there are none.",
-      },
-      {
-        name: "Finish over volume",
-        body: "A product is done when its details are: onboarding, empty states, eleven languages, accessibility. Then it ships, not before.",
-      },
-      {
-        name: "Respect for the user",
-        body: "Local-first wherever it can be. No accounts, advertising or tracking that a product does not need to do its job.",
-      },
-      {
-        name: "Craft in the details",
-        body: "Typography, motion and copy get the same care as architecture. Every screen is designed, not assembled.",
-      },
-    ],
-  },
-  contact: {
-    eyebrow: "Contact",
-    title: "Product questions, support or a conversation.",
-    note: "Every message is read and answered by the studio.",
-  },
-  footer: {
-    rights: "All rights reserved.",
-    line: "Independent software studio.",
-  },
+  nav: { work: "Work", contact: "Contact", skip: "Skip to content", language: "Language" },
+  hero: { eyebrow: "Independent software studio", title: ["Software,", "built whole."] },
+  work: { title: "Work" },
+  contact: { eyebrow: "Contact" },
   status: {
     live: "Live",
     playable: "Playable",
@@ -79,7 +30,6 @@ const en = {
     concept: "Concept",
     private: "Private beta",
   } satisfies Record<ProductStatus, string>,
-  appStore: "App Store",
   notFound: {
     title: "Nothing here.",
     body: "The page you were looking for does not exist.",
@@ -96,59 +46,10 @@ const tr: StudioCopy = {
       "Behelit kendi ürünlerini tasarlar, geliştirir ve yayınlar: iOS uygulamaları, web ve oyunlar; her biri ilk eskizden yayına kadar stüdyo içinde.",
     ogTitle: "Bütünüyle inşa edilmiş yazılım.",
   },
-  nav: { work: "İşler", approach: "Yaklaşım", contact: "İletişim", skip: "İçeriğe geç", language: "Dil" },
-  hero: {
-    eyebrow: "Bağımsız yazılım stüdyosu",
-    title: ["Yazılım,", "bütünüyle."],
-    lede: "Behelit kendi ürünlerini tasarlar, geliştirir ve yayınlar: iOS uygulamaları, web ve oyunlar. Her biri ilk eskizden yayına kadar, devir teslim olmadan stüdyo içinde yapılır.",
-    stats: [
-      { value: "08", label: "ürün" },
-      { value: "03", label: "App Store'da" },
-      { value: "01", label: "web'de oynanabilir" },
-      { value: "11", label: "dil" },
-    ],
-  },
-  selected: {
-    eyebrow: "Seçili işler",
-    title: "Başlamak için üçü.",
-    visit: "Siteye git",
-  },
-  index: {
-    eyebrow: "Dizin",
-    title: "Stüdyonun yaptığı her şey.",
-    columns: { no: "No.", product: "Ürün", platform: "Platform", status: "Durum" },
-  },
-  approach: {
-    eyebrow: "Yaklaşım",
-    title: "Stüdyo nasıl çalışır.",
-    principles: [
-      {
-        name: "Tek sahip",
-        body: "Ürün, tasarım, mühendislik ve yayın baştan sona tek bir sahipte kalır. Devir teslimde hiçbir şey kaybolmaz, çünkü devir teslim yoktur.",
-      },
-      {
-        name: "Hacim değil, bitiş",
-        body: "Bir ürün ayrıntıları bittiğinde biter: karşılama akışı, boş durumlar, on bir dil, erişilebilirlik. Ondan önce yayınlanmaz.",
-      },
-      {
-        name: "Kullanıcıya saygı",
-        body: "Mümkün olan her yerde cihazda çalışır. Ürünün işini yapması için gerekmeyen hesap, reklam ya da takip yoktur.",
-      },
-      {
-        name: "Ayrıntıda zanaat",
-        body: "Tipografi, hareket ve metin, mimariyle aynı özeni görür. Her ekran bir araya getirilmez, tasarlanır.",
-      },
-    ],
-  },
-  contact: {
-    eyebrow: "İletişim",
-    title: "Ürün soruları, destek ya da bir sohbet.",
-    note: "Her mesaj stüdyo tarafından okunur ve yanıtlanır.",
-  },
-  footer: {
-    rights: "Tüm hakları saklıdır.",
-    line: "Bağımsız yazılım stüdyosu.",
-  },
+  nav: { work: "İşler", contact: "İletişim", skip: "İçeriğe geç", language: "Dil" },
+  hero: { eyebrow: "Bağımsız yazılım stüdyosu", title: ["Yazılım,", "bütünüyle."] },
+  work: { title: "İşler" },
+  contact: { eyebrow: "İletişim" },
   status: {
     live: "Yayında",
     playable: "Oynanabilir",
@@ -156,7 +57,6 @@ const tr: StudioCopy = {
     concept: "Konsept",
     private: "Kapalı beta",
   },
-  appStore: "App Store",
   notFound: {
     title: "Burada bir şey yok.",
     body: "Aradığın sayfa mevcut değil.",
