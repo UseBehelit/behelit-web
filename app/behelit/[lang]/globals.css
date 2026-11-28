@@ -225,7 +225,22 @@ img {
   background:
     radial-gradient(38vmax 30vmax at 50% 46%, rgba(238, 201, 118, 0.16), transparent 70%),
     radial-gradient(70vmax 50vmax at 50% 120%, rgba(194, 65, 45, 0.1), transparent 70%);
+  transform: translate(calc(var(--mx, 0) * 2.5vmax), calc(var(--my, 0) * 2.5vmax));
   animation: breathe 7s ease-in-out infinite;
+}
+/* A second, tighter halo that only rises as the pointer nears the mark. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    22vmax 18vmax at calc(50% + var(--mx, 0) * 6vmax) calc(42% + var(--my, 0) * 6vmax),
+    rgba(238, 201, 118, 0.2),
+    transparent 70%
+  );
+  opacity: var(--near, 0);
+  pointer-events: none;
 }
 .hero::after {
   content: "";
@@ -236,20 +251,60 @@ img {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   pointer-events: none;
 }
+
+/* The mark: floats at rest; turns toward the pointer, the light following it. */
 .hero-mark {
-  filter: drop-shadow(0 0 40px rgba(238, 201, 118, 0.35));
   animation: rise 1.2s var(--ease) both, float 8s ease-in-out 1.2s infinite;
 }
+.hero-mark-tilt {
+  transform: perspective(1000px) rotateX(calc(var(--my, 0) * -14deg)) rotateY(calc(var(--mx, 0) * 16deg))
+    scale(calc(1 + var(--near, 0) * 0.035));
+  filter: drop-shadow(
+    calc(var(--mx, 0) * -16px) calc(var(--my, 0) * -16px + 4px) calc(36px + var(--near, 0) * 24px)
+      rgba(238, 201, 118, calc(0.3 + var(--near, 0) * 0.25))
+  );
+}
 .hero-mark svg {
+  display: block;
   width: auto;
   height: clamp(150px, 30vh, 280px);
+  overflow: visible;
 }
+/* A band of light crosses the egg every few seconds, and at once on hover. */
+.hero-mark-sheen {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(18deg);
+  mix-blend-mode: soft-light;
+  animation: sheen 7s var(--ease) 1.8s infinite;
+}
+.hero-mark:hover .hero-mark-sheen {
+  animation: sheen-now 1.3s var(--ease) both;
+}
+
+/* The wordmark: a glint runs through the letters; on hover they lift in turn. */
 .hero-word {
   font: 600 clamp(28px, 4.2vw, 56px) / 1 var(--f-sans);
   letter-spacing: 0.42em;
   margin-right: -0.42em;
   text-transform: uppercase;
+  cursor: default;
   animation: rise 1.2s var(--ease) 0.15s both;
+}
+.hero-word span {
+  display: inline-block;
+  transition:
+    transform 0.7s var(--ease),
+    color 0.7s var(--ease),
+    text-shadow 0.7s var(--ease);
+  transition-delay: calc(var(--i) * 40ms);
+  animation: glint 9s ease-in-out calc(2.4s + var(--i) * 0.11s) infinite;
+}
+.hero-word:hover span {
+  transform: translateY(-0.14em);
+  color: #eec976;
+  text-shadow: 0 0 0.5em rgba(238, 201, 118, 0.45);
+  animation: none;
 }
 .hero-sub {
   font: 500 12px/1.4 var(--f-mono);
@@ -287,6 +342,35 @@ img {
 @keyframes breathe {
   50% {
     opacity: 0.7;
+  }
+}
+@keyframes sheen {
+  from {
+    transform: translateX(0) rotate(18deg);
+  }
+  28%,
+  to {
+    transform: translateX(1150px) rotate(18deg);
+  }
+}
+@keyframes sheen-now {
+  from {
+    transform: translateX(0) rotate(18deg);
+  }
+  to {
+    transform: translateX(1150px) rotate(18deg);
+  }
+}
+@keyframes glint {
+  0%,
+  7%,
+  to {
+    color: var(--ink);
+    text-shadow: 0 0 0 rgba(238, 201, 118, 0);
+  }
+  3.5% {
+    color: #f3d692;
+    text-shadow: 0 0 0.45em rgba(238, 201, 118, 0.55);
   }
 }
 @keyframes cue {

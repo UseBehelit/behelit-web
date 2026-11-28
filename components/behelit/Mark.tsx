@@ -1,6 +1,8 @@
 import { markGold, markPath, markViewBox } from "./mark-path";
 
 const SYMBOL_ID = "behelit-mark";
+/** The mark's outline as a clip path, in the mark's own viewBox units. */
+export const MARK_CLIP_ID = "behelit-mark-clip";
 
 /**
  * Defines the mark once per page; every <Mark> references it, so its path is
@@ -9,9 +11,15 @@ const SYMBOL_ID = "behelit-mark";
 export function MarkDefs() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+      <defs>
+        <path id={`${SYMBOL_ID}-path`} fillRule="evenodd" clipRule="evenodd" d={markPath} />
+      </defs>
       <symbol id={SYMBOL_ID} viewBox={markViewBox}>
-        <path fillRule="evenodd" d={markPath} />
+        <use href={`#${SYMBOL_ID}-path`} />
       </symbol>
+      <clipPath id={MARK_CLIP_ID}>
+        <use href={`#${SYMBOL_ID}-path`} />
+      </clipPath>
     </svg>
   );
 }

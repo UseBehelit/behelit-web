@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { HeroMark } from "@/components/behelit/HeroMark";
 import { Mark } from "@/components/behelit/Mark";
 import { WorkRail } from "@/components/behelit/WorkRail";
 import { product, products, type Product } from "@/content/products";
@@ -186,10 +187,14 @@ export default async function StudioPage({ params }: PageProps<"/behelit/[lang]"
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-glow" aria-hidden="true" />
-          <div className="hero-mark">
-            <Mark size={260} />
-          </div>
-          <h1 id="hero-title" className="hero-word">Behelit</h1>
+          <HeroMark />
+          <h1 id="hero-title" className="hero-word" aria-label="Behelit">
+            {[..."Behelit"].map((c, i) => (
+              <span key={i} aria-hidden="true" style={{ "--i": i } as CSSProperties}>
+                {c}
+              </span>
+            ))}
+          </h1>
           <p className="hero-sub">
             {copy.hero.eyebrow} <span aria-hidden="true">·</span> Est. {studio.founded}
           </p>
