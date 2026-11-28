@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Mark } from "@/components/behelit/Mark";
-import { WorkIndex, type WorkItem } from "@/components/behelit/WorkIndex";
-import { products } from "@/content/products";
+import { WorkRail } from "@/components/behelit/WorkRail";
+import { product, products, type Product } from "@/content/products";
 import { studio, studioCopy, type StudioCopy } from "@/content/studio";
 import { defaultLocale, isLocale, localePath, locales, siteUrl, type Locale } from "@/lib/sites";
 
@@ -62,21 +64,112 @@ function Header({ copy, lang }: { copy: StudioCopy; lang: Locale }) {
   );
 }
 
+type Vars = CSSProperties & Record<"--p-ground" | "--p-ink" | "--p-accent", string>;
+const vars = (p: Product): Vars => ({ "--p-ground": p.colors.ground, "--p-ink": p.colors.ink, "--p-accent": p.colors.accent });
+const pad = (n: number) => String(n).padStart(2, "0");
+const icon = (id: string) => `/behelit/assets/apps/${id}.webp`;
+
+/** Each poster's artwork, from the product's own screens and art. */
+const posterArt: Record<Product["id"], { kind: "cover" | "phone" | "contain" | "icon"; src?: string }> = {
+  soulen: { kind: "cover", src: "/soulen/assets/obsidian.webp" },
+  evenstate: { kind: "contain", src: "/evenstate/assets/hero-brain-body.webp" },
+  kindlydie: { kind: "cover", src: "/behelit/assets/work/kindlydie-run.webp" },
+  nox: { kind: "phone", src: "/nox/assets/shots/sky.webp" },
+  anchor: { kind: "phone", src: "/anchor/assets/shots/hold.webp" },
+  bonfire: { kind: "icon" },
+  tether: { kind: "cover", src: "/tether/assets/neural.webp" },
+  awaittoken: { kind: "icon" },
+};
+
+function StatusChip({ p, copy }: { p: Product; copy: StudioCopy }) {
+  return (
+    <span className="chip" data-status={p.status}>
+      <span className="chip-dot" aria-hidden="true" />
+      {copy.status[p.status]}
+    </span>
+  );
+}
+
+function Poster({ p, i, copy, lang }: { p: Product; i: number; copy: StudioCopy; lang: Locale }) {
+  const art = posterArt[p.id];
+  return (
+    <li className="poster" style={vars(p)}>
+      <a href={p.url} draggable={false}>
+        <span className={`poster-art poster-art-${art.kind}`} aria-hidden="true">
+          {art.kind === "icon" ? (
+            <Image src={icon(p.id)} alt="" width={256} height={256} draggable={false} />
+          ) : art.kind === "phone" ? (
+            <span className="poster-phone">
+              <Image src={art.src!} alt="" width={720} height={1564} sizes="240px" draggable={false} />
+            </span>
+          ) : (
+            <Image src={art.src!} alt="" fill sizes="(max-width: 700px) 80vw, 420px" draggable={false} />
+          )}
+        </span>
+        <span className="poster-top">
+          <Image className="poster-icon" src={icon(p.id)} alt="" width={44} height={44} draggable={false} />
+          <StatusChip p={p} copy={copy} />
+        </span>
+        <span className="poster-foot">
+          <span className="poster-no">{pad(i + 1)}</span>
+          <span className="poster-name">{p.name}</span>
+          <span className="poster-kind">
+            {p.kind[lang]} · {p.platform}
+          </span>
+        </span>
+      </a>
+    </li>
+  );
+}
+
+function ChapterHead({ p, line, copy }: { p: Product; line: string; copy: StudioCopy }) {
+  const href = p.appStore ?? p.url;
+  const label = p.appStore ? copy.cta.appStore : p.id === "kindlydie" ? copy.cta.play : copy.cta.visit;
+  return (
+    <div className="chapter-head reveal">
+      <p className="chapter-no">{p.name}</p>
+      <h2 className="chapter-line">{line}</h2>
+      <p className="chapter-actions">
+        {p.status === "live" ? (
+          <a className="chapter-cta" href={href}>
+            {label} <span aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          <StatusChip p={p} copy={copy} />
+        )}
+        <a className="chapter-site" href={p.url}>
+          {new URL(p.url).host}
+        </a>
+      </p>
+    </div>
+  );
+}
+
+function Chapter({ id, layout, children, copy }: { id: Product["id"]; layout: string; children: ReactNode; copy: StudioCopy }) {
+  const p = product(id);
+  const line = copy.chapters[id as keyof StudioCopy["chapters"]];
+  return (
+    <section className={`chapter chapter-${layout}`} style={vars(p)} aria-label={p.name}>
+      <div className="frame chapter-frame">
+        <ChapterHead p={p} line={line} copy={copy} />
+        <div className="chapter-visual">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+function Phone({ src, className = "" }: { src: string; className?: string }) {
+  return (
+    <span className={`phone ${className}`}>
+      <Image src={src} alt="" width={720} height={1564} sizes="(max-width: 700px) 50vw, 300px" />
+    </span>
+  );
+}
+
 export default async function StudioPage({ params }: PageProps<"/behelit/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const copy = studioCopy[lang];
-  const items: WorkItem[] = products.map((p) => ({
-    id: p.id,
-    name: p.name,
-    kind: p.kind[lang],
-    platform: p.platform,
-    status: p.status,
-    statusLabel: copy.status[p.status],
-    url: p.url,
-    host: new URL(p.url).host,
-    colors: p.colors,
-  }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -85,28 +178,102 @@ export default async function StudioPage({ params }: PageProps<"/behelit/[lang]"
     email: studio.email,
     logo: `${siteUrl("behelit")}behelit/assets/icon-512.png`,
   };
+  const marquee = [...copy.marquee, ...copy.marquee];
   return (
     <>
       <a className="skip" href="#main">{copy.nav.skip}</a>
       <Header copy={copy} lang={lang} />
       <main id="main">
-        <section className="hero frame" aria-labelledby="hero-title">
-          <p className="eyebrow rise">
-            <span className="eyebrow-rule" aria-hidden="true" />
-            {copy.hero.eyebrow} — Est. {studio.founded}
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="hero-mark">
+            <Mark size={260} />
+          </div>
+          <h1 id="hero-title" className="hero-word">Behelit</h1>
+          <p className="hero-sub">
+            {copy.hero.eyebrow} <span aria-hidden="true">·</span> Est. {studio.founded}
           </p>
-          <h1 id="hero-title" className="hero-title rise" style={{ "--d": 1 } as React.CSSProperties}>
-            {copy.hero.title[0]} <em>{copy.hero.title[1]}</em>
-          </h1>
+          <a className="hero-cue" href="#manifesto" aria-label={copy.nav.work}>
+            <span />
+          </a>
         </section>
 
-        <section className="frame work-section rise" style={{ "--d": 2 } as React.CSSProperties} id="work" aria-labelledby="work-title">
-          <h2 id="work-title" className="work-heading">
-            <span>{copy.work.title}</span>
-            <span className="work-count">{String(products.length).padStart(2, "0")}</span>
-          </h2>
-          <WorkIndex items={items} label={copy.work.title} />
+        <section className="manifesto frame" id="manifesto" aria-label={copy.manifesto.join(" ")}>
+          <p className="reveal">{copy.manifesto[0]}</p>
+          <p className="reveal">
+            <em>{copy.manifesto[1]}</em>
+          </p>
         </section>
+
+        <section className="work" id="work" aria-labelledby="work-title">
+          <div className="frame work-head">
+            <h2 id="work-title">{copy.work.title}</h2>
+            <span className="work-count">{pad(products.length)}</span>
+          </div>
+          <WorkRail label={copy.work.title} previous={copy.cta.previous} next={copy.cta.next} hint={copy.workHint}>
+            {products.map((p, i) => (
+              <Poster key={p.id} p={p} i={i} copy={copy} lang={lang} />
+            ))}
+          </WorkRail>
+        </section>
+
+        <Chapter id="kindlydie" layout="bleed" copy={copy}>
+          <div className="bleed-art">
+            <Image src="/behelit/assets/work/kindlydie-run.webp" alt="" fill sizes="100vw" />
+          </div>
+          <div className="gallery">
+            <figure className="reveal">
+              <Image src="/behelit/assets/work/kindlydie-title.webp" alt="" width={1600} height={900} sizes="(max-width: 800px) 100vw, 50vw" />
+            </figure>
+            <figure className="reveal">
+              <Image src="/behelit/assets/work/kindlydie-cards.webp" alt="" width={1600} height={900} sizes="(max-width: 800px) 100vw, 50vw" />
+            </figure>
+          </div>
+        </Chapter>
+
+        <Chapter id="evenstate" layout="light" copy={copy}>
+          <div className="duo">
+            <figure className="reveal">
+              <Image src="/evenstate/assets/brain-sculpture.webp" alt="" width={1024} height={1024} sizes="(max-width: 800px) 50vw, 30vw" />
+            </figure>
+            <figure className="reveal">
+              <Image src="/evenstate/assets/body-sculpture.webp" alt="" width={1024} height={1024} sizes="(max-width: 800px) 50vw, 30vw" />
+            </figure>
+          </div>
+        </Chapter>
+
+        <Chapter id="nox" layout="phones" copy={copy}>
+          <div className="phones">
+            <Phone src="/nox/assets/shots/tonight.webp" className="reveal" />
+            <Phone src="/nox/assets/shots/sky.webp" className="reveal phone-lead" />
+            <Phone src="/nox/assets/shots/moon.webp" className="reveal" />
+          </div>
+        </Chapter>
+
+        <Chapter id="soulen" layout="art" copy={copy}>
+          <div className="art-frame reveal">
+            <Image src="/soulen/assets/obsidian.webp" alt="" width={1024} height={1024} sizes="(max-width: 800px) 100vw, 50vw" />
+          </div>
+        </Chapter>
+
+        <Chapter id="anchor" layout="phones" copy={copy}>
+          <div className="phones">
+            <Phone src="/anchor/assets/shots/capture.webp" className="reveal" />
+            <Phone src="/anchor/assets/shots/hold.webp" className="reveal phone-lead" />
+            <Phone src="/anchor/assets/shots/grounded.webp" className="reveal" />
+          </div>
+        </Chapter>
+
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {marquee.map((w, i) => (
+              <span key={i}>
+                {w}
+                <Mark size={28} />
+              </span>
+            ))}
+          </div>
+        </div>
 
         <section className="frame contact" id="contact" aria-labelledby="contact-title">
           <h2 id="contact-title" className="eyebrow">

@@ -257,16 +257,9 @@ main {
   border: 1px solid currentColor;
   flex: none;
 }
-.ps-status[data-status="live"] .ps-status-dot,
-.ps-status[data-status="playable"] .ps-status-dot {
+.ps-status[data-status="live"] .ps-status-dot {
   background: var(--accent);
   border-color: var(--accent);
-}
-.ps-status[data-status="concept"] .ps-status-dot {
-  border: 0;
-  border-radius: 0;
-  height: 1px;
-  background: currentColor;
 }
 
 /* Section rules sit on the content edge, not the frame's padding. */

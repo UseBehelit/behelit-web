@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
+import { MarkDefs } from "@/components/behelit/Mark";
 import { studioCopy } from "@/content/studio";
 import { isLocale, localeParams, siteUrl } from "@/lib/sites";
 import "./globals.css";
@@ -51,7 +52,10 @@ export default async function StudioLayout({ children, params }: LayoutProps<"/b
   const { lang } = await params;
   return (
     <html lang={lang} className={`${display.variable} ${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <MarkDefs />
+        {children}
+      </body>
     </html>
   );
 }

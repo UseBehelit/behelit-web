@@ -1,12 +1,36 @@
-/** The Behelit mark: an egg outline around an iron-red core. */
-export const markEgg =
-  "M16 3.5c5.2 0 9 6.1 9 13.4 0 6.6-4 11.6-9 11.6s-9-5-9-11.6C7 9.6 10.8 3.5 16 3.5Z";
+import { markGold, markPath, markViewBox } from "./mark-path";
 
-export function Mark({ size = 20, core = "var(--accent)" }: { size?: number; core?: string }) {
+const SYMBOL_ID = "behelit-mark";
+
+/**
+ * Defines the mark once per page; every <Mark> references it, so its path is
+ * not repeated in the HTML. Render inside <body> of any layout that uses Mark.
+ */
+export function MarkDefs() {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path d={markEgg} fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="16" cy="17" r="2.6" fill={core} />
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+      <symbol id={SYMBOL_ID} viewBox={markViewBox}>
+        <path fillRule="evenodd" d={markPath} />
+      </symbol>
+    </svg>
+  );
+}
+
+/** The Behelit golden egg. `size` is the height; the mark is taller than wide. */
+export function Mark({ size = 20, color = markGold, title }: { size?: number; color?: string; title?: string }) {
+  const [, , w, h] = markViewBox.split(" ").map(Number);
+  return (
+    <svg
+      width={Math.round((size * w) / h)}
+      height={size}
+      viewBox={`0 0 ${w} ${h}`}
+      fill={color}
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      aria-label={title}
+      focusable="false"
+    >
+      <use href={`#${SYMBOL_ID}`} width={w} height={h} />
     </svg>
   );
 }

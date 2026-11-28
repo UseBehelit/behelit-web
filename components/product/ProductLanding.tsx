@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { Mark } from "@/components/behelit/Mark";
+import { Mark, MarkDefs } from "@/components/behelit/Mark";
 import { product as productById, type Product } from "@/content/products";
 import { shellCopy, type ShellCopy } from "@/content/sites/shell";
 import type { SiteCopy } from "@/content/sites/types";
@@ -88,7 +88,7 @@ export function ProductHeader({ id, lang }: { id: ProductId; lang: Locale }) {
         <nav className="ps-header-nav" aria-label={product.name}>
           <LangSwitch id={id} lang={lang} shell={shell} />
           <a className="ps-by" href={siteUrl("behelit", "/", lang)}>
-            <Mark size={16} core="currentColor" />
+            <Mark size={16} color="currentColor" />
             <span>{shell.by}</span>
           </a>
         </nav>
@@ -104,7 +104,7 @@ export function ProductFooter({ id, lang, legal }: { id: ProductId; lang: Locale
     <footer className="ps-footer">
       <div className="ps-frame ps-footer-row">
         <a className="ps-footer-studio" href={siteUrl("behelit", "/", lang)}>
-          <Mark size={18} core="var(--accent)" />
+          <Mark size={18} />
           <span>{shell.product}</span>
         </a>
         <nav className="ps-footer-links" aria-label={shell.contact}>
@@ -144,6 +144,7 @@ export function ProductLanding({
   const shell = shellCopy[lang];
   return (
     <>
+      <MarkDefs />
       <a className="ps-skip" href="#main">{shell.skip}</a>
       <ProductHeader id={id} lang={lang} />
       <main id="main">
