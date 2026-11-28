@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:evenstate": "node scripts/test-evenstate-routing.mjs"
+    "test:routing": "node scripts/test-routing.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
