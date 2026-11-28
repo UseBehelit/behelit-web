@@ -6,13 +6,13 @@
  * between languages (names, links, colours) is not.
  *
  * Tone: present every product on its strengths. Status labels stay neutral
- * (in development, concept, private beta); the site never explains store
+ * (live, in development); the site never explains store
  * rejections, why a product was paused, or internal business decisions.
  */
 
 import type { Locale, ProductId } from "@/lib/sites";
 
-export type ProductStatus = "live" | "playable" | "in-development" | "concept" | "private";
+export type ProductStatus = "live" | "in-development";
 
 type Localized = Record<Locale, string>;
 
@@ -77,7 +77,7 @@ export const products: readonly Product[] = [
       tr: "Kaç, yeteneklerini kur, raundları tırman. Tarayıcıda çalışan, kurulum gerektirmeyen 3D aksiyon roguelite.",
     },
     platform: "Web",
-    status: "playable",
+    status: "live",
     year: 2026,
     url: "https://kindlydie.behelit.dev",
     colors: { ground: "#110B1D", ink: "#F4F0FF", accent: "#A98AFF" },
@@ -122,7 +122,7 @@ export const products: readonly Product[] = [
       tr: "Oyun oynayanlar için akış, inceleme ve listeler; profiller, temalar ve rozetlerle. Eksiksiz bir istemci ve backend.",
     },
     platform: "iOS · Android",
-    status: "concept",
+    status: "in-development",
     year: 2026,
     url: "https://bonfire.behelit.dev",
     colors: { ground: "#0A0A0C", ink: "#F2EEEC", accent: "#FF5500" },
@@ -136,7 +136,7 @@ export const products: readonly Product[] = [
       tr: "Hayatındaki insanlar için bir yapay zekâ yardımcısı: ilişkilerinin haritası ve yakın kalman için bir rehber olan SAGE.",
     },
     platform: "iOS · Android",
-    status: "concept",
+    status: "in-development",
     year: 2026,
     url: "https://tether.behelit.dev",
     colors: { ground: "#000000", ink: "#F8FAFC", accent: "#06B6D4" },
@@ -150,7 +150,7 @@ export const products: readonly Product[] = [
       tr: "Ajan tabanlı geliştirme ve bilimsel düşünme üzerine uzun dersler; pasajların arasında sorular. Stüdyonun kendi çalışması için yapıldı.",
     },
     platform: "iOS",
-    status: "private",
+    status: "in-development",
     year: 2026,
     url: "https://awaittoken.behelit.dev",
     colors: { ground: "#15161A", ink: "#ECE7DD", accent: "#ECE7DD" },

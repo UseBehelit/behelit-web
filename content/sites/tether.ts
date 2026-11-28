@@ -7,7 +7,7 @@ export const copy: LocalizedSiteCopy = {
     meta: {
       title: "Tether — Relational intelligence",
       description:
-        "An AI companion for the people in your life. A Behelit concept.",
+        "An AI companion for the people in your life.",
     },
     hero: {
       eyebrow: "Relational intelligence",
@@ -39,7 +39,7 @@ export const copy: LocalizedSiteCopy = {
     meta: {
       title: "Tether — İlişkisel zekâ",
       description:
-        "Hayatındaki insanlar için bir yapay zekâ yardımcısı. Bir Behelit konsepti.",
+        "Hayatındaki insanlar için bir yapay zekâ yardımcısı.",
     },
     hero: {
       eyebrow: "İlişkisel zekâ",

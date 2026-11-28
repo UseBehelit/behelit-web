@@ -27,9 +27,10 @@ own stylesheet and fonts; Tailwind is used only by the legacy legal pages.
 English and Turkish. Keep both locales' keys aligned; TypeScript enforces it.
 
 **Products — `content/products.ts`.** One entry per product, in display order:
-name, category and summary per locale, platform, status (`live`, `playable`,
-`in-development`, `concept`, `private`), store link and brand colours. The studio
-work index (`components/behelit/WorkIndex.tsx`) reads from it. Keep statuses neutral: the site never
+name, category and summary per locale, platform, status (`live`,
+`in-development`), store link and brand colours. The studio
+page (work rail and chapters) reads from it. Statuses are only `live` and
+`in-development`. Keep it that way: the site never
 explains store rejections or why a product was paused.
 
 **Product sites — `content/sites/<id>.ts`.** Each product site's copy in
@@ -82,6 +83,10 @@ the old `www.behelit.dev/<app>/<doc>` URLs; the proxy redirects those (308) to
 
 ## Fonts and licences
 
+- The Behelit mark is the original golden egg, traced to a vector in
+  `assets/behelit/mark.svg` and `components/behelit/mark-path.ts`. Pages render
+  it once as an SVG symbol (`MarkDefs`) and reference it with `<Mark>`.
+  Favicons come from `node scripts/build-studio-assets.mjs`.
 - Instrument Serif (OFL, `assets/behelit/fonts/`), Geist and Geist Mono (via
   `next/font/google`) for the studio.
 - Plus Jakarta Sans (OFL, `assets/evenstate/fonts/`) for Evenstate.

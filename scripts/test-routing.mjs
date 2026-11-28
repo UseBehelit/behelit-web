@@ -153,11 +153,11 @@ test('HTTP: distinct host content and metadata remain correct across alternating
         assert.equal(new URL(response.body.match(/rel="canonical" href="([^"]+)"/)[1]).href, 'https://evenstate.behelit.dev/');
         assert.equal(new URL(response.body.match(/property="og:url" content="([^"]+)"/)[1]).href, 'https://evenstate.behelit.dev/');
         assert.match(response.body, /https:\/\/evenstate.behelit.dev\/evenstate\/assets\/social.png/);
-        assert.doesNotMatch(response.body, /Software,/);
+        assert.doesNotMatch(response.body, /One studio\./);
       } else {
         assert.match(response.body, /<title>Behelit — Independent software studio<\/title>/);
         assert.equal(new URL(response.body.match(/rel="canonical" href="([^"]+)"/)[1]).href, 'https://www.behelit.dev/');
-        assert.doesNotMatch(response.body, /Make space for your|font-evenstate/);
+        assert.doesNotMatch(response.body, /font-evenstate|ev-hero/);
       }
     }
   }
@@ -224,7 +224,7 @@ test('HTTP: studio in both languages, its 404, and its share image', async () =>
   const tr = await request('/tr', 'www.behelit.dev');
   assert.equal(tr.status, 200);
   assert.match(tr.body, /<html lang="tr"/);
-  assert.match(tr.body, /Yazılım,/);
+  assert.match(tr.body, /Tek stüdyo/);
   assert.match(tr.body, /hrefLang="en" href="https:\/\/www.behelit.dev\/?"/);
   assert.match(tr.body, /rel="canonical" href="https:\/\/www.behelit.dev\/tr"/);
   const missing = await request('/tr/nothing', 'www.behelit.dev');
@@ -245,7 +245,7 @@ test('HTTP: every product site in both languages, with its own 404, discovery fi
       assert.equal(page.status, 200, `${id} ${path}`);
       assert.match(page.body, new RegExp(`<html lang="${lang}"`));
       assert.equal((page.body.match(/<h1[ >]/g) ?? []).length, 1, `${id} ${path} h1`);
-      assert.doesNotMatch(page.body, /Software,|Yazılım,/);
+      assert.doesNotMatch(page.body, /One studio\.|Tek stüdyo\./);
     }
     assert.equal((await request('/missing', host)).status, 404, `${id} 404`);
     assert.match((await request('/robots.txt', host)).body, new RegExp(`Sitemap: https://${id}.behelit.dev/sitemap.xml`));

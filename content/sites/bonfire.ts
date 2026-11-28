@@ -7,7 +7,7 @@ export const copy: LocalizedSiteCopy = {
     meta: {
       title: "Bonfire — Social network for players",
       description:
-        "Feeds, reviews and lists for people who play games. A Behelit concept.",
+        "Feeds, reviews and lists for people who play games.",
     },
     hero: {
       eyebrow: "Social network for players",
@@ -39,7 +39,7 @@ export const copy: LocalizedSiteCopy = {
     meta: {
       title: "Bonfire — Oyuncular için sosyal ağ",
       description:
-        "Oyun oynayanlar için akış, inceleme ve listeler. Bir Behelit konsepti.",
+        "Oyun oynayanlar için akış, inceleme ve listeler.",
     },
     hero: {
       eyebrow: "Oyuncular için sosyal ağ",

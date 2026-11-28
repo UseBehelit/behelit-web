@@ -8,10 +8,7 @@ const en = {
   web: "Play in the browser",
   status: {
     live: "Available on iOS",
-    playable: "Playable on the web",
     "in-development": "In development",
-    concept: "Concept",
-    private: "Private beta",
   } satisfies Record<ProductStatus, string>,
   product: "A Behelit product",
   studio: "behelit.dev",
@@ -31,10 +28,7 @@ const tr: ShellCopy = {
   web: "Tarayıcıda oyna",
   status: {
     live: "iOS'ta mevcut",
-    playable: "Web'de oynanabilir",
-    "in-development": "Geliştiriliyor",
-    concept: "Konsept",
-    private: "Kapalı beta",
+    "in-development": "Yapımda",
   },
   product: "Bir Behelit ürünü",
   studio: "behelit.dev",
