@@ -262,17 +262,17 @@ export default async function StudioPage({ params }: PageProps<"/behelit/[lang]"
           </div>
         </Chapter>
 
+        <Chapter id="soulen" layout="art" copy={copy}>
+          <div className="art-frame reveal">
+            <Image src="/soulen/assets/obsidian.webp" alt="" width={1024} height={1024} sizes="(max-width: 800px) 100vw, 50vw" />
+          </div>
+        </Chapter>
+
         <Chapter id="nox" layout="phones" copy={copy}>
           <div className="phones">
             <Phone src="/nox/assets/shots/tonight.webp" className="reveal" />
             <Phone src="/nox/assets/shots/sky.webp" className="reveal phone-lead" />
             <Phone src="/nox/assets/shots/moon.webp" className="reveal" />
-          </div>
-        </Chapter>
-
-        <Chapter id="soulen" layout="art" copy={copy}>
-          <div className="art-frame reveal">
-            <Image src="/soulen/assets/obsidian.webp" alt="" width={1024} height={1024} sizes="(max-width: 800px) 100vw, 50vw" />
           </div>
         </Chapter>
 
