@@ -72,7 +72,7 @@ const icon = (id: string) => `/behelit/assets/apps/${id}.webp`;
 
 /** Each poster's artwork, from the product's own screens and art. */
 const posterArt: Record<Product["id"], { kind: "cover" | "phone" | "contain" | "icon"; src?: string }> = {
-  oneversusone: { kind: "cover", src: "/behelit/assets/work/oneversusone-arena.webp" },
+  oneversusone: { kind: "cover", src: "/behelit/assets/work/oneversusone-flick.webp" },
   soulen: { kind: "cover", src: "/soulen/assets/obsidian.webp" },
   evenstate: { kind: "contain", src: "/evenstate/assets/hero-brain-body.webp" },
   kindlydie: { kind: "cover", src: "/behelit/assets/work/kindlydie-run.webp" },
@@ -213,14 +213,14 @@ export default async function StudioPage({ params }: PageProps<"/behelit/[lang]"
 
         <Chapter id="oneversusone" layout="bleed" copy={copy}>
           <div className="bleed-art">
-            <Image src="/behelit/assets/work/oneversusone-arena.webp" alt="" fill sizes="100vw" />
+            <Image src="/behelit/assets/work/oneversusone-blade.webp" alt="" fill sizes="100vw" quality={90} />
           </div>
           <div className="gallery">
             <figure className="reveal">
-              <Image src="/behelit/assets/work/oneversusone-peek.webp" alt="" width={1600} height={893} sizes="(max-width: 800px) 100vw, 50vw" />
+              <Image src="/behelit/assets/work/oneversusone-lobby.webp" alt="" width={2400} height={1350} sizes="(max-width: 800px) 100vw, 50vw" quality={90} />
             </figure>
             <figure className="reveal">
-              <Image src="/behelit/assets/work/oneversusone-parry.webp" alt="" width={1600} height={893} sizes="(max-width: 800px) 100vw, 50vw" />
+              <Image src="/behelit/assets/work/oneversusone-parry.webp" alt="" width={2400} height={1350} sizes="(max-width: 800px) 100vw, 50vw" quality={90} />
             </figure>
           </div>
         </Chapter>
