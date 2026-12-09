@@ -25,6 +25,7 @@ const en = {
   manifesto: ["One studio.", "Every pixel, every line of code."],
   workHint: "Drag",
   chapters: {
+    oneversusone: "One rival. One mechanic. No warm-up wasted.",
     kindlydie: "Die kindly. Then try again.",
     evenstate: "Make space for your mind and body.",
     nox: "Look up. Know what you're seeing.",
@@ -60,6 +61,7 @@ const tr: StudioCopy = {
   manifesto: ["Tek stüdyo.", "Her piksel, her satır kod."],
   workHint: "Sürükle",
   chapters: {
+    oneversusone: "Tek rakip. Tek mekanik. Boşa ısınma yok.",
     kindlydie: "Nazikçe öl. Sonra tekrar dene.",
     evenstate: "Zihnine ve bedenine yer aç.",
     nox: "Başını kaldır. Ne gördüğünü bil.",

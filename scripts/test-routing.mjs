@@ -233,7 +233,7 @@ test('HTTP: studio in both languages, its 404, and its share image', async () =>
   const og = await request('/behelit/assets/og/en', 'www.behelit.dev');
   assert.equal(og.status, 200);
   assert.equal(og.headers['content-type'], 'image/png');
-  for (const id of ['soulen', 'evenstate', 'kindlydie', 'nox', 'anchor', 'bonfire', 'tether', 'awaittoken']) {
+  for (const id of ['oneversusone', 'soulen', 'evenstate', 'kindlydie', 'nox', 'anchor', 'bonfire', 'tether', 'awaittoken']) {
     assert.equal((await request(`/behelit/assets/apps/${id}.webp`, 'www.behelit.dev')).status, 200, id);
   }
 });

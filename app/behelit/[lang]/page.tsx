@@ -72,6 +72,7 @@ const icon = (id: string) => `/behelit/assets/apps/${id}.webp`;
 
 /** Each poster's artwork, from the product's own screens and art. */
 const posterArt: Record<Product["id"], { kind: "cover" | "phone" | "contain" | "icon"; src?: string }> = {
+  oneversusone: { kind: "cover", src: "/behelit/assets/work/oneversusone-arena.webp" },
   soulen: { kind: "cover", src: "/soulen/assets/obsidian.webp" },
   evenstate: { kind: "contain", src: "/evenstate/assets/hero-brain-body.webp" },
   kindlydie: { kind: "cover", src: "/behelit/assets/work/kindlydie-run.webp" },
@@ -125,7 +126,7 @@ function Poster({ p, i, copy, lang }: { p: Product; i: number; copy: StudioCopy;
 
 function ChapterHead({ p, line, copy }: { p: Product; line: string; copy: StudioCopy }) {
   const href = p.appStore ?? p.url;
-  const label = p.appStore ? copy.cta.appStore : p.id === "kindlydie" ? copy.cta.play : copy.cta.visit;
+  const label = p.appStore ? copy.cta.appStore : p.platform === "Web" ? copy.cta.play : copy.cta.visit;
   return (
     <div className="chapter-head reveal">
       <p className="chapter-no">{p.name}</p>
@@ -209,6 +210,20 @@ export default async function StudioPage({ params }: PageProps<"/behelit/[lang]"
             <em>{copy.manifesto[1]}</em>
           </p>
         </section>
+
+        <Chapter id="oneversusone" layout="bleed" copy={copy}>
+          <div className="bleed-art">
+            <Image src="/behelit/assets/work/oneversusone-arena.webp" alt="" fill sizes="100vw" />
+          </div>
+          <div className="gallery">
+            <figure className="reveal">
+              <Image src="/behelit/assets/work/oneversusone-peek.webp" alt="" width={1600} height={893} sizes="(max-width: 800px) 100vw, 50vw" />
+            </figure>
+            <figure className="reveal">
+              <Image src="/behelit/assets/work/oneversusone-parry.webp" alt="" width={1600} height={893} sizes="(max-width: 800px) 100vw, 50vw" />
+            </figure>
+          </div>
+        </Chapter>
 
         <section className="work" id="work" aria-labelledby="work-title">
           <div className="frame work-head">
