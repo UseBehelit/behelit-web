@@ -17,7 +17,7 @@ export type ProductStatus = "live" | "in-development";
 type Localized = Record<Locale, string>;
 
 export interface Product {
-  id: ProductId | "kindlydie";
+  id: ProductId | "kindlydie" | "oneversusone";
   name: string;
   /** Category, a few words. */
   kind: Localized;
@@ -37,6 +37,21 @@ export interface Product {
 }
 
 export const products: readonly Product[] = [
+  {
+    id: "oneversusone",
+    name: "OneVersusOne",
+    kind: { en: "1v1 duel and warm-up arena", tr: "1v1 düello ve ısınma arenası" },
+    summary: {
+      en: "Twelve arenas built on single mechanics: flicks, parries, peeks, quickdraws. Find a rival in seconds and warm up before the real match, right in the browser.",
+      tr: "Tek bir mekaniğe odaklanan on iki arena: flick, parry, peek, quickdraw. Saniyeler içinde rakip bul, asıl maçtan önce tarayıcıda ısın.",
+    },
+    platform: "Web",
+    status: "live",
+    year: 2026,
+    url: "https://www.oneversus.one",
+    colors: { ground: "#050506", ink: "#F4F4F2", accent: "#FF2A2A" },
+    featured: true,
+  },
   {
     id: "soulen",
     name: "Soulen",
